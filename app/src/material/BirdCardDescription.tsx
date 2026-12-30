@@ -60,8 +60,9 @@ class BirdCardDescription extends CardDescription<PlayerId, MaterialType, Locati
   }
 
   displayHelp(item: Item, context: Context) {
-    // The pile is face down, and the discard pile opens as a whole
-    if (item.location.type === LocationType.DiscardPile) return MaterialMoveBuilder.displayLocationHelp({ type: LocationType.DiscardPile })
+    // A pile opens as a whole
+    const { type } = item.location
+    if (type === LocationType.DrawPile || type === LocationType.DiscardPile) return MaterialMoveBuilder.displayLocationHelp({ type })
     if (item.id === undefined) return
     return super.displayHelp(item, context)
   }

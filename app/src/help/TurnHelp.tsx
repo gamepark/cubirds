@@ -14,18 +14,33 @@ export const TurnHelp: FC = () => {
           <Trans i18nKey="turn.lay" defaults="<b>Lay all the birds of a species</b>, at the left or right end of a row." components={{ b: <b /> }} />
         </li>
         <li>
-          <Trans i18nKey="turn.take" defaults="<b>Take the surrounded birds</b>: those between the birds laid and the closest bird of the same species. If a single species is left, the row is completed from the draw pile." components={{ b: <b /> }} />
+          <Trans
+            i18nKey="turn.take"
+            defaults="<b>Take the surrounded birds</b>: those between the birds laid and the closest bird of the same species. If a single species is left, the row is completed from the draw pile."
+            components={{ b: <b /> }}
+          />
         </li>
         <li>
           <Trans i18nKey="turn.draw" defaults="<b>If no bird is surrounded</b>, 2 cards may be drawn." components={{ b: <b /> }} />
         </li>
         <li>
-          <Trans i18nKey="turn.flock" defaults="<b>A single flock</b> may be completed: a small one adds 1 bird to the collection, a big one 2." components={{ b: <b /> }} />
+          <Trans
+            i18nKey="turn.flock"
+            defaults="<b>A single flock</b> may be completed: a small one adds 1 bird to the collection, a big one 2."
+            components={{ b: <b /> }}
+          />
         </li>
       </ol>
       <p>{t('turn.round', 'As soon as a player has no card left, the round ends: the others discard their hand and 8 new cards are dealt to each player.')}</p>
       <p>
         <Trans i18nKey="turn.win" defaults="<b>Victory</b>: 7 different species, or 2 species with at least 3 birds each." components={{ b: <b /> }} />
+      </p>
+      <p>
+        <Trans
+          i18nKey="turn.out"
+          defaults="<b>If there are not enough cards</b> for a new round, the player with the most birds in their collection wins."
+          components={{ b: <b /> }}
+        />
       </p>
     </HelpPage>
   )

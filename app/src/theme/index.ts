@@ -4,7 +4,7 @@ import day from '../images/table/day.jpg'
 import { headerFitVariable } from './headerFit'
 import dayPortrait from '../images/table/day-portrait.jpg'
 import { journal } from './journal'
-import { bandCss, topBannerCss } from './bannerCss'
+import { bandCss } from './bannerCss'
 import { orangeButton } from './buttonCss'
 import {
   cloud,
@@ -90,6 +90,19 @@ const mainButton = css`
 
   > svg:not([data-icon]) {
     fill: ${navy};
+  }
+`
+
+/** A title that can take several lines */
+const titleBand = css`
+  && {
+    ${bandCss};
+    margin: 0 0 0.7em;
+    padding: 0.35em 0.6em 0.75em;
+    border-radius: 0.5em;
+    font: ${displayFont};
+    font-size: 1.3em;
+    line-height: 1.2;
   }
 `
 
@@ -231,9 +244,18 @@ export const theme: Partial<GameTheme> = {
         }
       }
     `,
-    title: css`
-      ${topBannerCss};
-      font-size: 1.4em;
+    title: titleBand,
+    // The messages of Game Park: the buttons go to the next line rather than out of the window
+    message: css`
+      > div:last-child {
+        flex-wrap: wrap;
+        gap: 0.6em;
+      }
+
+      /* The size of the framework is too large for the longest buttons */
+      ${portrait} {
+        font-size: calc(2.5em * var(--gp-scale));
+      }
     `
   },
   result: {
@@ -245,17 +267,7 @@ export const theme: Partial<GameTheme> = {
         padding-top: 6em;
       }
     `,
-    header: css`
-      && {
-        ${bandCss};
-        margin: 0 0 0.7em;
-        padding: 0.35em 0.6em 0.75em;
-        border-radius: 0.5em;
-        font: ${displayFont};
-        font-size: 1.3em;
-        line-height: 1.2;
-      }
-    `,
+    header: titleBand,
     table: css`
       margin-top: 0.6em;
 

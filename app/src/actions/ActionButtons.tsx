@@ -4,7 +4,7 @@ import { FC } from 'react'
 import { layers } from '../locators/layers'
 import { TableLayout } from '../locators/TableLayout'
 import { useTableLayout } from '../locators/useTableLayout'
-import { cloudButton, fingerArea } from '../theme/buttonCss'
+import { cloudButton } from '../theme/buttonCss'
 import { useActions } from './useActions'
 
 /** Always beside my hand, where nothing is covered: the header only has a sentence, that can be long in some languages */
@@ -39,17 +39,23 @@ const getPlaceCss = ({ table, actions }: TableLayout) => css`
   display: grid;
   justify-content: center;
   align-content: center;
-  /* The areas for the fingers do not cover the other button */
-  gap: max(1em, 12px);
+  gap: 1.5em;
   pointer-events: none;
   transform: translateZ(${layers.label}em);
 `
 
 const buttonCss = css`
-  ${fingerArea};
+  position: relative;
   padding: 0.55em 1.1em;
   line-height: 1.1;
   pointer-events: auto;
+
+  /* A finger needs more */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -0.5em 0;
+  }
 `
 
 /** The framework writes the seconds left at the end of the button: with the same margin as the text on the other side */

@@ -13,7 +13,6 @@ import { layers } from '../locators/layers'
 import { useTableLayout } from '../locators/useTableLayout'
 import { cardRatio } from '../material/cardSize'
 import { getSpeciesName } from '../species/speciesNames'
-import { fingerAreaAbove } from '../theme/buttonCss'
 import { cloud, displayFont, grassDark, navy, softShadow } from '../theme/colors'
 import { useDimmed } from '../tutorial/useDimmed'
 import { getHandGroups } from './handPlaces'
@@ -59,7 +58,7 @@ export const HandGroups: FC = () => {
         <div key={species} css={placeCss} style={style}>
           <PlayMoveButton
             move={flock}
-            css={fingerAreaAbove}
+            css={flockButtonCss}
             style={{ fontSize: `${layout.isPortrait ? 2 : 2.5}em`, marginBottom: '0.25em' }}
             aria-label={t('flock.button.label', { defaultValue: 'Flock: {species}', species: getSpeciesName(t, species) })}
           >
@@ -92,6 +91,17 @@ const placeCss = css`
     left 0.2s ease-in-out,
     top 0.2s ease-in-out;
   white-space: nowrap;
+`
+
+/** A finger needs more, but not over the cards */
+const flockButtonCss = css`
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1em 0 0;
+  }
 `
 
 const countCss = css`

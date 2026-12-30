@@ -1,0 +1,69 @@
+import { CuBirdsRules } from '@gamepark/cubirds/CuBirdsRules'
+import { LocationType } from '@gamepark/cubirds/material/LocationType'
+import { MaterialType } from '@gamepark/cubirds/material/MaterialType'
+import { PlayerId } from '@gamepark/cubirds/PlayerId'
+import { ItemContext, Locator } from '@gamepark/react-game'
+import { Location, MaterialItem } from '@gamepark/rules-api'
+import { getHandGroups } from '../hand/handPlaces'
+import { getSelectedSpecies } from '../hand/selection'
+import { cardWidth } from '../material/cardSize'
+import { getHandIcon } from '../panels/handIcon'
+import { getPlayerPanel } from './getPlayerPanel'
+import { getCardHover } from './hoverSize'
+import { layers } from './layers'
+import { getTableLayout } from './TableLayout'
+
+type Item = MaterialItem<PlayerId, LocationType>
+type Context = ItemContext<PlayerId, MaterialType, LocationType>
+
+class BirdHandLocator extends Locator<PlayerId, MaterialType, LocationType> {
+  /** The hands of the others are numbers on their panels: their cards are only seen when they come or go */
+  hide(item: Item, { player }: Context) {
+    return item.location.player !== player
+  }
+
+  getPositionDependencies(location: Location<PlayerId, LocationType>, context: Context) {
+    if (location.player !== context.player) return true
+    const rules = context.rules as CuBirdsRules
+    const { groups, selected } = this.getHand(rules, location.player!)
+    return [groups, selected, getTableLayout()]
+  }
+
+  private getHand(rules: CuBirdsRules, player: PlayerId) {
+    const layout = getTableLayout()
+    return { layout, groups: getHandGroups(rules, player, layout), selected: getSelectedSpecies(rules) }
+  }
+
+  getItemCoordinates({ location: { player } }: Item, context: Context) {
+    const rules = context.rules as CuBirdsRules
+    if (player !== context.player) {
+      const panel = getPlayerPanel(rules.players, player!, context.player)
+      const icon = getHandIcon(panel, getTableLayout())
+      return { x: panel.x + icon.x, y: panel.y + icon.y, z: layers.flight }
+    }
+    const { layout, groups, selected } = this.getHand(rules, player!)
+    const position = groups.findIndex(({ indexes }) => indexes.includes(context.index))
+    const y = layout.hand.y + layout.hand.height / 2
+    if (position < 0) return { x: layout.hand.x + layout.hand.width / 2, y, z: layers.hand }
+    const { species, indexes, first, step } = groups[position]
+    const rank = indexes.indexOf(context.index)
+    return { x: first + rank * step, y: y - (species === selected ? layout.handRise : 0), z: layers.hand + position * 0.5 + rank * 0.05 }
+  }
+
+  private getCardWidth({ rules, player }: Context) {
+    const { layout, groups } = this.getHand(rules as CuBirdsRules, player!)
+    return groups[0]?.card ?? layout.handCard
+  }
+
+  placeItem(item: Item, context: Context) {
+    const width = item.location.player === context.player ? this.getCardWidth(context) : getHandIcon({ width: 0 }, getTableLayout()).width
+    return [...super.placeItem(item, context), `scale(${(width / cardWidth).toFixed(3)})`]
+  }
+
+  getHoverTransform(item: Item, context: Context) {
+    if (getSelectedSpecies(context.rules as CuBirdsRules)) return []
+    return getCardHover(this.getItemCoordinates(item, context), this.getCardWidth(context))
+  }
+}
+
+export const handLocator = new BirdHandLocator()

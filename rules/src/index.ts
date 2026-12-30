@@ -1,3 +1,3 @@
-export { GameTemplateRules } from './GameTemplateRules'
-export { GameTemplateOptionsSpecV2 } from './GameTemplateOptions'
-export { GameTemplateSetup } from './GameTemplateSetup'
+export { CuBirdsRules } from './CuBirdsRules'
+export { CuBirdsOptionsSpecV2 } from './CuBirdsOptions'
+export { CuBirdsSetup } from './CuBirdsSetup'

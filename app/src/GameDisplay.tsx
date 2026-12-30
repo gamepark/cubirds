@@ -1,20 +1,54 @@
-import { css } from '@emotion/react'
-import { DevToolsHub, GameTable, GameTableNavigation } from '@gamepark/react-game'
-import { PlayerPanels } from './panels/PlayerPanels'
+import { Global } from '@emotion/react'
+import { DevToolsHub, GameTable } from '@gamepark/react-game'
+import { ActionButtons } from './actions/ActionButtons'
+import { FlightVeil } from './animations/FlightVeil'
+import { TestStates } from './dev/TestStates'
+import { HandGroups } from './hand/HandGroups'
+import { TableLayout } from './locators/TableLayout'
+import { useTableLayout } from './locators/useTableLayout'
+import { LiveLog } from './logs/LiveLog'
+import { Panels } from './panels/Panels'
+import { PileCounts } from './piles/PileCounts'
+import { RowArrows } from './row/RowArrows'
+import { RowsSwipe } from './row/RowsSwipe'
+import { backgroundCss } from './theme'
+import { useNoNativeZoom } from './views/useNoNativeZoom'
+
+const margin = { top: 7, left: 0, right: 0, bottom: 0 }
+
+/** The table is drawn at the size it is first seen. With the usual size, each card takes 32 times the memory of what is seen: an iPhone closes the page */
+const getTableFontSize = ({ table: { yMin, yMax } }: TableLayout) => (100 - margin.top) / (yMax - yMin)
 
 export function GameDisplay() {
-  const margin = { top: 7, left: 0, right: 30, bottom: 0 }
+  const layout = useTableLayout()
+  useNoNativeZoom()
   return (
     <>
-      <GameTable xMin={-50} xMax={50} yMin={-30} yMax={30} margin={margin} css={process.env.NODE_ENV === 'development' && tableBorder}>
-        <GameTableNavigation />
-        <PlayerPanels />
-        {process.env.NODE_ENV === 'development' && <DevToolsHub fabBottom="calc(5em)" />}
-      </GameTable>
+      <Global styles={backgroundCss} />
+      <RowsSwipe>
+        <GameTable
+          key={layout.isPortrait ? 0 : layout.table.xMax}
+          {...layout.table}
+          zoom
+          tableFontSize={getTableFontSize(layout)}
+          maxZoom={2}
+          snapToCenter={false}
+          margin={margin}
+        >
+          <PileCounts />
+          <Panels />
+          <RowArrows />
+          <HandGroups />
+          <LiveLog />
+          <ActionButtons />
+          <FlightVeil />
+          {process.env.NODE_ENV === 'development' && (
+            <DevToolsHub fabBottom="0.5em">
+              <TestStates />
+            </DevToolsHub>
+          )}
+        </GameTable>
+      </RowsSwipe>
     </>
   )
 }
-
-const tableBorder = css`
-  border: 1px solid white;
-`

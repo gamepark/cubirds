@@ -1,3 +1,9 @@
 export enum RuleId {
-  TheFirstStep = 1
+  LayBirds = 1,
+  RefillRow,
+  DrawCards,
+  CompleteFlock,
+  EndTurn,
+  EndRound,
+  NewRound
 }

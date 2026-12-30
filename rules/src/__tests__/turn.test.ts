@@ -126,18 +126,22 @@ describe('Lay birds', () => {
 })
 
 describe('The hand', () => {
-  it('keeps the birds of a species in the same order, whatever the order they come', () => {
-    const rules = setTable({ hands: [[Robin, Robin, Robin, Owl], [Duck]] })
-    const cards = rules.material(MaterialType.BirdCard).location(LocationType.Hand).player(1)
-    const getIds = () =>
-      new HandHelper(rules, 1)
-        .getBirds(Robin)
-        .getItems()
-        .map((item) => item.id as number)
-    const ids = getIds()
-    cards.getItems().forEach((item) => (item.location.x = 3 - item.location.x!))
-    expect(getIds()).toEqual(ids)
-    expect(ids).toEqual([...ids].sort((a, b) => a - b))
+  it('keeps the birds that are taken in the order of the row, after the ones already in hand', () => {
+    const rules = setTable({ rows: [[Robin, Duck, Robin, Robin, Owl], ...otherRows], hands: [[Owl, Robin, Robin], [Duck]] })
+    const cards = rules.material(MaterialType.BirdCard)
+    // The illustrations are in no special order in the row
+    const [first, second, third] = cards
+      .location(LocationType.Row)
+      .locationId(1)
+      .id<BirdCard>((id) => getSpecies(id) === Robin)
+      .getIndexes()
+    cards.getItem(first).location.x = 3
+    cards.getItem(third).location.x = 0
+    const inHand = new HandHelper(rules, 1).getBirds(Robin).getIndexes()
+
+    lay(rules, Owl, 1, Side.Left)
+
+    expect(new HandHelper(rules, 1).getBirds(Robin).getIndexes()).toEqual([...inHand, third, second, first])
   })
 })
 

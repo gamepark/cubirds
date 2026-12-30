@@ -18,7 +18,7 @@ export class LayBirdsRule extends BirdRule {
     const ends = rows.flatMap((row) => [Side.Left, Side.Right].map((side) => new RowHelper(this, row).getEnd(side)))
     return hand.species.flatMap((species) => {
       // They all enter the row at the same place, each one before the previous one: from the last to the first, they are in the order of the hand
-      const birds = hand.getBirds(species).sort((item) => -(item.id as BirdCard))
+      const birds = hand.getBirds(species).sort((item) => -item.location.x!)
       return ends.map((end) => birds.moveItemsAtOnce(end))
     })
   }
@@ -33,7 +33,8 @@ export class LayBirdsRule extends BirdRule {
       const surrounded = row.getSurrounded(species, side, move.indexes)
       if (!surrounded.length) return [this.startRule(RuleId.DrawCards)]
       this.memorize(Memory.Row, row.row)
-      return [surrounded.moveItemsAtOnce({ type: LocationType.Hand, player: this.player })]
+      // From left to right, as in the row
+      return [surrounded.sort((item) => item.location.x!).moveItemsAtOnce({ type: LocationType.Hand, player: this.player })]
     }
     if (move.location.type === LocationType.Hand) return [this.startRule(RuleId.RefillRow)]
     return []

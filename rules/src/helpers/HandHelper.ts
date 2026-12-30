@@ -31,9 +31,9 @@ export class HandHelper {
     return this.species.filter((species) => getFlockGain(species, this.counts[species]!) > 0)
   }
 
-  /** Always in the same order, by illustration: the birds of a species do not all look the same way, and the ones that come must not mix up the others */
+  /** In the order they came: the birds that are taken keep the order they had in the row, and never mix up the ones already in hand */
   getBirds(species: Species) {
-    return this.cards.id<BirdCard | undefined>((id) => id !== undefined && getSpecies(id) === species).sort((item) => item.id as BirdCard)
+    return this.cards.id<BirdCard | undefined>((id) => id !== undefined && getSpecies(id) === species).sort((item) => item.location.x!)
   }
 
   private get knownIds(): BirdCard[] {

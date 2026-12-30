@@ -6,7 +6,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { gameAnimations } from './animations/GameAnimations'
 import { App } from './App'
-import { cubirdsBot } from './bot/cubirdsBot'
+import { ai } from '@gamepark/cubirds/bot/CuBirdsBot'
 import { rulesHelp } from './help/rulesHelp'
 import { Locators } from './locators/Locators'
 import { CuBirdsLogs } from './logs/CuBirdsLogs'
@@ -32,7 +32,7 @@ createRoot(document.getElementById('root')!).render(
       scoring={new CuBirdsScoring()}
       theme={theme}
       rulesHelp={rulesHelp}
-      ai={cubirdsBot}
+      ai={ai}
       tutorial={new Tutorial()}
       orientation="any"
     >

@@ -3,9 +3,31 @@ import { BottomBarNavigation, defaultPalette, GameTheme } from '@gamepark/react-
 import day from '../images/table/day.jpg'
 import { headerFitVariable } from './headerFit'
 import dayPortrait from '../images/table/day-portrait.jpg'
-import { topBannerCss } from './bannerCss'
+import { journal } from './journal'
+import { bandCss, topBannerCss } from './bannerCss'
 import { orangeButton } from './buttonCss'
-import { cloud, cloudShade, deepShadow, disabled, displayFont, mist, mistDark, navy, navyDark, navyLight, orange, orangeDark, red, redDark, redHover, shadow, tableColor, tableVeil, textFont, veilLight } from './colors'
+import {
+  cloud,
+  cloudShade,
+  deepShadow,
+  disabled,
+  displayFont,
+  mist,
+  mistDark,
+  navy,
+  navyDark,
+  navyLight,
+  orange,
+  orangeDark,
+  red,
+  redDark,
+  redHover,
+  shadow,
+  tableColor,
+  tableVeil,
+  textFont,
+  veilLight
+} from './colors'
 import { wireImage } from './wireCss'
 
 const portrait = '@media (orientation: portrait)'
@@ -147,21 +169,7 @@ export const theme: Partial<GameTheme> = {
       }
     `
   },
-  journal: {
-    panel: css`
-      border: none;
-      border-radius: 0 0 1em 0;
-      background: ${cloudShade};
-      color: ${navy};
-
-      @media (orientation: landscape) {
-        width: 17em;
-      }
-    `,
-    historyEntry: css`
-      font-family: ${textFont};
-    `
-  },
+  journal,
   dialog: {
     backgroundColor: cloud,
     color: navy,
@@ -215,7 +223,32 @@ export const theme: Partial<GameTheme> = {
   },
   result: {
     border: orange,
-    icon: orangeDark
+    icon: orangeDark,
+    // The cross of the window is over the first lines
+    container: css`
+      ${portrait} {
+        padding-top: 6em;
+      }
+    `,
+    header: css`
+      && {
+        ${bandCss};
+        margin: 0 0 0.7em;
+        padding: 0.35em 0.6em 0.75em;
+        border-radius: 0.5em;
+        font: ${displayFont};
+        font-size: 1.3em;
+        line-height: 1.2;
+      }
+    `,
+    table: css`
+      margin-top: 0.6em;
+
+      /* 5 players without sliding */
+      ${portrait} {
+        font-size: 0.86em;
+      }
+    `
   },
   playerPanel: { activeRingColors: [orange, navy] }
 }

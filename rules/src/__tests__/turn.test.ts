@@ -82,6 +82,21 @@ describe('Lay birds', () => {
     expect(rules.getLegalMoves(2)).toHaveLength(0)
   })
 
+  it.each([Side.Left, Side.Right])('keeps the order of the hand on side %s of the row', (side) => {
+    const rules = setTable({ rows: [[Owl, PinkFlamingo, Parrot], ...otherRows], hands: [[Robin, Robin, Robin, Magpie], [Duck]] })
+    const inHand = new HandHelper(rules, 1).getBirds(Robin).getItems<BirdCard>()
+    const ids = inHand.map((item) => item.id)
+    lay(rules, Robin, 1, side)
+    const laid = rules
+      .material(MaterialType.BirdCard)
+      .location(LocationType.Row)
+      .locationId(1)
+      .sort((item) => item.location.x!)
+      .getItems<BirdCard>()
+      .map((item) => item.id)
+    expect(laid.filter((id) => getSpecies(id) === Robin)).toEqual(ids)
+  })
+
   it('takes the surrounded birds, then refills the row: example of pages 4 and 5', () => {
     const rules = setTable({
       rows: [[Owl, PinkFlamingo, Parrot], ...otherRows],

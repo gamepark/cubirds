@@ -49,7 +49,7 @@ export const tableColor = '#d3eff0'
 export const tableVeil = '#ffffff80'
 
 /** Colors of the birds: the game has no color for the players */
-const playerPalette = ['#c8322b', '#0c7f7b', '#d9628f', '#4a4fae', '#7a5236']
+const playerPalette = ['#c8322b', '#0c7f7b', '#b83c6e', '#4a4fae', '#7a5236']
 export const getPlayerColor = (player: PlayerId) => playerPalette[(player - 1) % playerPalette.length]
 
 /** The numbers of the cards are in a bold italic, close to this one */

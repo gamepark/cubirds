@@ -1,55 +1,53 @@
-import { css } from '@emotion/react'
 import { LocationType } from '@gamepark/cubirds/material/LocationType'
-import { MaterialType } from '@gamepark/cubirds/material/MaterialType'
 import { PlayerId } from '@gamepark/cubirds/PlayerId'
+import { CustomMoveType } from '@gamepark/cubirds/rules/CustomMoveType'
 import { RuleId } from '@gamepark/cubirds/rules/RuleId'
-import { LogDescription, MoveComponentContext, MovePlayedLogDescription } from '@gamepark/react-game'
-import { isMoveItemsAtOnce, isStartRule, MaterialGame, MaterialMove } from '@gamepark/rules-api'
-import { cloud, getPlayerColor, mist, navy } from '../theme/colors'
+import { LogDescription, MovePlayedLogDescription } from '@gamepark/react-game'
+import { isCustomMoveType, isEndGame, isMoveItemsAtOnce, isStartRule } from '@gamepark/rules-api'
+import { DeclineLog } from './DeclineLog'
 import { DrawLog } from './DrawLog'
+import { EndLog } from './EndLog'
+import { flockCss, getActionCss, stepCss, titleCss } from './entryCss'
 import { FlockLog } from './FlockLog'
+import { getRefill } from './getRefill'
 import { LayBirdsLog } from './LayBirdsLog'
+import { Game, LogContext, Move } from './logTypes'
 import { NewRoundLog } from './NewRoundLog'
+import { RefillLog } from './RefillLog'
 
-type Move = MaterialMove<PlayerId, MaterialType, LocationType>
-type Game = MaterialGame<PlayerId, MaterialType, LocationType>
+type Entry = MovePlayedLogDescription<Move, PlayerId>
 
-/** A line for the birds that are laid and taken, one for a flock, one for the cards that are drawn, and a title for each round */
+/** What each player does, under it what the game does by itself, and a band when a round or the game ends */
 export class CuBirdsLogs implements LogDescription<Move, PlayerId, Game> {
-  getMovePlayedLogDescription(move: Move, { game }: MoveComponentContext<Move, PlayerId, Game>): MovePlayedLogDescription<Move, PlayerId> | undefined {
-    if (isStartRule(move) && move.id === RuleId.EndRound) return { Component: NewRoundLog, css: titleCss, liveCss: true }
-    if (!isMoveItemsAtOnce(move)) return
+  getMovePlayedLogDescription(move: Move, context: LogContext): Entry | undefined {
+    const entry = this.getTitle(move) ?? this.getStep(move, context) ?? this.getAction(move, context)
+    return entry && { ...entry, liveCss: true }
+  }
+
+  private getTitle(move: Move): Entry | undefined {
+    if (isEndGame(move)) return { Component: EndLog, css: titleCss }
+    if (isStartRule(move) && move.id === RuleId.EndRound) return { Component: NewRoundLog, css: titleCss }
+    return
+  }
+
+  private getStep(move: Move, context: LogContext): Entry | undefined {
+    const isRefilled = isStartRule(move) && move.id === RuleId.CompleteFlock && context.game.rule?.id === RuleId.RefillRow
+    if (isRefilled && getRefill(context).length) return { Component: RefillLog, depth: 1, css: stepCss }
+    return
+  }
+
+  private getAction(move: Move, { game }: LogContext): Entry | undefined {
     const player = game.rule?.player
     if (player === undefined) return
-    const line = { player, css: getLineCss(player), liveCss: true }
-    if (game.rule?.id === RuleId.LayBirds && move.location.type === LocationType.Row) return { Component: LayBirdsLog, ...line }
-    if (game.rule?.id === RuleId.DrawCards && move.location.type === LocationType.Hand) return { Component: DrawLog, ...line }
-    if (move.location.type === LocationType.Flock) return { Component: FlockLog, ...line }
+
+    const action = { player, css: getActionCss(player) }
+    if (isCustomMoveType(CustomMoveType.DeclineCards)(move)) return { Component: DeclineLog, ...action }
+    if (!isMoveItemsAtOnce(move)) return
+
+    const { type } = move.location
+    if (type === LocationType.Flock) return { Component: FlockLog, player, css: [getActionCss(player), flockCss] }
+    if (type === LocationType.Row && game.rule?.id === RuleId.LayBirds) return { Component: LayBirdsLog, ...action }
+    if (type === LocationType.Hand && game.rule?.id === RuleId.DrawCards) return { Component: DrawLog, ...action }
     return
   }
 }
-
-const barCss = css`
-  margin: 0 0 0.25em;
-  border-radius: 0.6em;
-  line-height: 1.25;
-`
-
-const getLineCss = (player: PlayerId) => [
-  barCss,
-  css`
-    border-left: 0.3em solid ${getPlayerColor(player)};
-    background: ${cloud};
-    color: ${navy};
-  `
-]
-
-const titleCss = [
-  barCss,
-  css`
-    justify-content: center;
-    padding: 0.2em 0.8em;
-    background: ${mist};
-    color: ${navy};
-  `
-]

@@ -17,9 +17,20 @@ export const topBannerCss = css`
   margin: 0;
   padding: 0 1.8em 0.12em;
   border-radius: 0.4em 0.4em 0 0;
-  background: ${wireImage} center bottom 0.12em / auto 0.3em repeat-x, linear-gradient(${navy}, ${navyDark});
+  background:
+    ${wireImage} center bottom 0.12em / auto 0.3em repeat-x,
+    linear-gradient(${navy}, ${navyDark});
   color: ${cloud};
   font: ${displayFont};
   line-height: 1.05;
+  text-align: center;
+`
+
+/** A smaller band, in a list or over a table */
+export const bandCss = css`
+  background:
+    ${wireImage} center bottom 0.1em / auto 0.5em repeat-x,
+    linear-gradient(${navy}, ${navyDark});
+  color: ${cloud};
   text-align: center;
 `

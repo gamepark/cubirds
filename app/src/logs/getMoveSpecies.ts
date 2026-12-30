@@ -1,15 +1,21 @@
 import { CuBirdsRules } from '@gamepark/cubirds/CuBirdsRules'
 import { BirdCard, getSpecies } from '@gamepark/cubirds/material/BirdCard'
-import { LocationType } from '@gamepark/cubirds/material/LocationType'
 import { MaterialType } from '@gamepark/cubirds/material/MaterialType'
 import { Species } from '@gamepark/cubirds/material/Species'
-import { PlayerId } from '@gamepark/cubirds/PlayerId'
-import { isMoveItemsAtOnce, MaterialMove } from '@gamepark/rules-api'
+import { isMoveItemsAtOnce } from '@gamepark/rules-api'
+import { Move } from './logTypes'
+
+/** The cards that a move reveals. The ones that the player must not see are left out */
+export const getRevealedCards = (move: Move): BirdCard[] => {
+  if (!isMoveItemsAtOnce(move) || !move.reveal) return []
+  return Object.values(move.reveal as Record<number, { id?: BirdCard }>)
+    .map(({ id }) => id)
+    .filter((id) => id !== undefined)
+}
 
 /** The species of birds that move together. The cards of another player are revealed by the move, not by their hand */
-export const getMoveSpecies = (rules: CuBirdsRules, move: MaterialMove<PlayerId, MaterialType, LocationType>): Species | undefined => {
+export const getMoveSpecies = (rules: CuBirdsRules, move: Move): Species | undefined => {
   if (!isMoveItemsAtOnce(move)) return undefined
-  const revealed = move.reveal ? (Object.values(move.reveal)[0] as { id?: BirdCard } | undefined)?.id : undefined
-  const id = revealed ?? rules.material(MaterialType.BirdCard).getItem<BirdCard | undefined>(move.indexes[0])?.id
+  const id = getRevealedCards(move)[0] ?? rules.material(MaterialType.BirdCard).getItem<BirdCard | undefined>(move.indexes[0])?.id
   return id === undefined ? undefined : getSpecies(id)
 }

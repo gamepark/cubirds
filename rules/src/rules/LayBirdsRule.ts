@@ -16,7 +16,11 @@ export class LayBirdsRule extends BirdRule {
   getPlayerMoves(): Move[] {
     const { hand } = this
     const ends = rows.flatMap((row) => [Side.Left, Side.Right].map((side) => new RowHelper(this, row).getEnd(side)))
-    return hand.species.flatMap((species) => ends.map((end) => hand.getBirds(species).moveItemsAtOnce(end)))
+    return hand.species.flatMap((species) => {
+      // They all enter the row at the same place, each one before the previous one: from the last to the first, they are in the order of the hand
+      const birds = hand.getBirds(species).sort((item) => -(item.id as BirdCard))
+      return ends.map((end) => birds.moveItemsAtOnce(end))
+    })
   }
 
   afterItemMove(move: ItemMove<PlayerId, MaterialType, LocationType>): Move[] {

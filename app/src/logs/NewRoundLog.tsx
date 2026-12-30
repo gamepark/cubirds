@@ -1,17 +1,13 @@
 import { CuBirdsRules } from '@gamepark/cubirds/CuBirdsRules'
-import { LocationType } from '@gamepark/cubirds/material/LocationType'
-import { MaterialType } from '@gamepark/cubirds/material/MaterialType'
 import { PlayerId } from '@gamepark/cubirds/PlayerId'
 import { Memory } from '@gamepark/cubirds/rules/Memory'
-import { MoveComponentProps, usePlayerId, usePlayerName } from '@gamepark/react-game'
-import { MaterialGame, MaterialMove } from '@gamepark/rules-api'
+import { usePlayerId, usePlayerName } from '@gamepark/react-game'
 import { FC } from 'react'
 import { useTranslation } from 'react-i18next'
-
-type Props = MoveComponentProps<MaterialMove<PlayerId, MaterialType, LocationType>, PlayerId, MaterialGame<PlayerId, MaterialType, LocationType>>
+import { LogProps } from './logTypes'
 
 /** The game is the one before the end of the round */
-export const NewRoundLog: FC<Props> = ({ context }) => {
+export const NewRoundLog: FC<LogProps> = ({ context }) => {
   const { t } = useTranslation()
   const me = usePlayerId<PlayerId>()
   const rules = new CuBirdsRules(context.game)

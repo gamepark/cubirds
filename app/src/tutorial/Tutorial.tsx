@@ -70,7 +70,7 @@ export class Tutorial extends MaterialTutorial<PlayerId, MaterialType, LocationT
       focus: show({ rows: [4], hand: Species.Magpie }),
       move: { filter: isLaying(Species.Magpie, 4, Side.Right) }
     },
-    { popup: popup('draw'), focus: show({ drawPile: true, parts: ['drawPile'] }), move: { filter: isGivingCards } },
+    { popup: popup('draw', 'overRows'), focus: show({ rows: [4], drawPile: true, parts: ['drawPile'] }), move: { filter: isGivingCards } },
     { popup: popup('flock.owls', 'overHand'), focus: show({ hand: Species.Owl }), move: { filter: isFlock } },
     { popup: popup('end.owls', 'underPanels'), focus: show({ parts: ['myPanel'] }), move: { filter: isEndingTurn } },
 
@@ -86,7 +86,7 @@ export class Tutorial extends MaterialTutorial<PlayerId, MaterialType, LocationT
       focus: show({ rows: [1], hand: Species.Duck }),
       move: { filter: isLaying(Species.Duck, 1, Side.Right) }
     },
-    { popup: popup('decline'), focus: show({ parts: ['opponentPanel', 'myHand'] }), move: { filter: isDeclining, interrupt: isGivingCards } },
+    { popup: popup('decline'), focus: show({ rows: [1], parts: ['opponentPanel', 'myHand'] }), move: { filter: isDeclining, interrupt: isGivingCards } },
     { popup: popup('round', 'besideRows'), focus: show({ rows: [1, 2, 3, 4], parts: ['myPanel', 'opponentPanel'] }), move: {} },
 
     { popup: popup('help', 'besideRows'), focus: show({ hand: 'all', rows: [1, 2, 3, 4], parts: ['myPanel', 'opponentPanel', 'myHand'] }) },

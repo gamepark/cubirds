@@ -1,7 +1,7 @@
 import { DevToolEntry } from '@gamepark/react-game'
 import { FC } from 'react'
 
-/** Development only: loads a state of app/public/test-states, written by the bots, in place of the local game */
+/** Development only: loads a state of app/test-states, out of the public folder not to be deployed, written by the bots, in place of the local game */
 const states = [
   { file: 'p2-lay', label: 'Lay birds, 2 players' },
   { file: 'p3-lay', label: 'Lay birds, 3 players' },

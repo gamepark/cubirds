@@ -41,5 +41,5 @@ tmpclaude-*
 # Visual Studio Code
 .vscode
 # Test games and trial page
-app/public/test-states/
+app/test-states/
 docs/essai/

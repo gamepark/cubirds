@@ -23,10 +23,8 @@ export class CuBirdsSetup extends MaterialGameSetup<PlayerId, MaterialType, Loca
     this.material(MaterialType.BirdCard).createItemsAtOnce(birdCards.map((id) => ({ id, location: { type: LocationType.DrawPile } })))
     this.material(MaterialType.BirdCard).shuffle()
     this.setupRows()
-    for (const player of this.players) this.drawPile.dealAtOnce({ type: LocationType.Hand, player }, handSize)
-    for (const player of this.players) {
-      this.drawPile.dealOne((item) => ({ type: LocationType.Collection, player, id: getSpecies(item.id as BirdCard) }))
-    }
+    this.setupHands()
+    this.setupCollections()
   }
 
   /** 3 different birds in each row: the extra ones are discarded */
@@ -38,6 +36,16 @@ export class CuBirdsSetup extends MaterialGameSetup<PlayerId, MaterialType, Loca
         const isExtra = helper.species.includes(getSpecies(drawPile.getItem<BirdCard>()!.id))
         drawPile.dealOne(isExtra ? { type: LocationType.DiscardPile } : helper.getEnd(Side.Right))
       }
+    }
+  }
+
+  setupHands() {
+    for (const player of this.players) this.drawPile.dealAtOnce({ type: LocationType.Hand, player }, handSize)
+  }
+
+  setupCollections() {
+    for (const player of this.players) {
+      this.drawPile.dealOne((item) => ({ type: LocationType.Collection, player, id: getSpecies(item.id as BirdCard) }))
     }
   }
 

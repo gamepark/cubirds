@@ -14,6 +14,7 @@ import { useTableLayout } from '../locators/useTableLayout'
 import { cardRatio } from '../material/cardSize'
 import { getSpeciesName } from '../species/speciesNames'
 import { cloud, displayFont, grassDark, navy, softShadow } from '../theme/colors'
+import { useDimmed } from '../tutorial/useDimmed'
 import { getHandGroups } from './handPlaces'
 import { getSelectedSpecies } from './selection'
 import { useNextHand } from './useNextHand'
@@ -29,7 +30,10 @@ export const HandGroups: FC = () => {
   const dragged = useDraggedItem()
   const isMoving = useAnimations().length > 0
   const next = useNextHand(rules, me)
-  const flocks = useLegalMoves<Move>((move): move is MoveItemsAtOnce<PlayerId, MaterialType, LocationType> => isMoveItemsAtOnce(move) && move.location.type === LocationType.Flock)
+  const dimmed = useDimmed('myHand')
+  const flocks = useLegalMoves<Move>(
+    (move): move is MoveItemsAtOnce<PlayerId, MaterialType, LocationType> => isMoveItemsAtOnce(move) && move.location.type === LocationType.Flock
+  )
   if (!rules || me === undefined || dragged || rules.isOver()) return null
   const cards = rules.material(MaterialType.BirdCard)
   const selected = getSelectedSpecies(rules)
@@ -52,7 +56,11 @@ export const HandGroups: FC = () => {
       const isShort = 2 * (center - first) + card < (layout.isPortrait ? 13.5 : 16.5)
       return (
         <div key={species} css={placeCss} style={style}>
-          <PlayMoveButton move={flock} style={{ fontSize: `${layout.isPortrait ? 2 : 2.5}em`, marginBottom: '0.25em' }} aria-label={t('flock.button.label', { defaultValue: 'Flock: {species}', species: getSpeciesName(t, species) })}>
+          <PlayMoveButton
+            move={flock}
+            style={{ fontSize: `${layout.isPortrait ? 2 : 2.5}em`, marginBottom: '0.25em' }}
+            aria-label={t('flock.button.label', { defaultValue: 'Flock: {species}', species: getSpeciesName(t, species) })}
+          >
             {isShort ? `+${gain}` : t('flock.button', { defaultValue: 'Flock +{gain}', gain })}
           </PlayMoveButton>
         </div>
@@ -60,7 +68,7 @@ export const HandGroups: FC = () => {
     }
     return (
       <div key={species} css={placeCss} style={style}>
-        <span css={[countCss, gain > 0 && readyCss]} style={{ fontSize: `${layout.isPortrait ? 1.9 : 2}em` }}>
+        <span css={[countCss, gain > 0 && readyCss, dimmed]} style={{ fontSize: `${layout.isPortrait ? 1.9 : 2}em` }}>
           <b>{count}</b>
           <small>/{gain ? bigFlock : smallFlock}</small>
         </span>
@@ -78,7 +86,9 @@ const placeCss = css`
   height: 0;
   align-items: flex-end;
   transform: translateZ(${layers.hand + 6}em);
-  transition: left 0.2s ease-in-out, top 0.2s ease-in-out;
+  transition:
+    left 0.2s ease-in-out,
+    top 0.2s ease-in-out;
   white-space: nowrap;
 `
 

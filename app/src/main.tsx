@@ -14,6 +14,7 @@ import { Material } from './material/Material'
 import { CuBirdsScoring } from './scoring/CuBirdsScoring'
 import { theme } from './theme'
 import { fontsUrl } from './theme/colors'
+import { Tutorial } from './tutorial/Tutorial'
 
 addStylesheetUrl(fontsUrl)
 
@@ -32,6 +33,7 @@ createRoot(document.getElementById('root')!).render(
       theme={theme}
       rulesHelp={rulesHelp}
       ai={cubirdsBot}
+      tutorial={new Tutorial()}
       orientation="any"
     >
       <App />

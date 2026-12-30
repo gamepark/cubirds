@@ -31,6 +31,8 @@ export const useActions = (): Action[] => {
   if (!rules || !isMine || isMoving) return []
   const birds = moves.find(isMoveItemsAtOnce)
   const end = moves.find(isCustomMoveType(CustomMoveType.EndTurn))
+  // The tutorial waits for the player, who is reading
+  const delay = rules.game.tutorial ? undefined : autoEndDelay
   switch (rules.game.rule?.id) {
     case RuleId.DrawCards: {
       const decline = moves.find(isCustomMoveType(CustomMoveType.DeclineCards))
@@ -41,9 +43,9 @@ export const useActions = (): Action[] => {
     }
     case RuleId.CompleteFlock:
       // The flocks have their own buttons, over the birds of the hand
-      return end ? [{ move: end, label: t('action.end', 'End the turn'), isMain: !birds, auto: birds ? undefined : autoEndDelay }] : []
+      return end ? [{ move: end, label: t('action.end', 'End the turn'), isMain: !birds, auto: birds ? undefined : delay }] : []
     case RuleId.EndTurn:
-      return end ? [{ move: end, label: t('action.end', 'End the turn'), isMain: true, auto: autoEndDelay }] : []
+      return end ? [{ move: end, label: t('action.end', 'End the turn'), isMain: true, auto: delay }] : []
     default:
       return []
   }

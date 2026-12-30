@@ -3,8 +3,8 @@ import { CuBirdsRules } from '@gamepark/cubirds/CuBirdsRules'
 import { RowHelper } from '@gamepark/cubirds/helpers/RowHelper'
 import { BirdCard, getSpecies } from '@gamepark/cubirds/material/BirdCard'
 import { Side } from '@gamepark/cubirds/material/Row'
-import { getShineEffect, useRules } from '@gamepark/react-game'
-import { Location } from '@gamepark/rules-api'
+import { getShineEffect, useLegalMoves, useRules } from '@gamepark/react-game'
+import { isMoveItemsAtOnce, Location } from '@gamepark/rules-api'
 import { countBy } from 'es-toolkit'
 import { FC } from 'react'
 import { useSpeciesToLay } from '../hand/selection'
@@ -20,7 +20,10 @@ export const RowEnd: FC<{ location: Location }> = ({ location }) => {
   const rules = useRules<CuBirdsRules>()
   const species = useSpeciesToLay()
   const { rowEnd, rowCard } = useTableLayout()
+  const canLay = useLegalMoves(isMoveItemsAtOnce).some(({ location: { id, x } }) => id === location.id && x === location.x)
   if (!rules || species === undefined) return null
+  // The tutorial asks for a single end
+  if (rules.game.tutorial && !canLay) return null
   const row = new RowHelper(rules, location.id as number)
   const side = row.getSide(location.x!)
   const taken = row.getSurrounded(species, side).getItems<BirdCard>()

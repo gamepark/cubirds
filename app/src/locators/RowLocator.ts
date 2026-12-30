@@ -23,12 +23,16 @@ class RowLocator extends Locator<PlayerId, MaterialType, LocationType> {
 
   /** Both ends of each row, during my turn to lay birds */
   getLocations({ rules, player }: Context) {
-    if (player === undefined || rules.game.rule?.id !== RuleId.LayBirds || !rules.isTurnToPlay(player)) return []
+    if (player === undefined || rules.game.rule?.id !== RuleId.LayBirds || rules.game.rule.player !== player) return []
     return rows.flatMap((row) => [Side.Left, Side.Right].map((side) => new RowHelper(rules as CuBirdsRules, row).getEnd(side)))
   }
 
   getPositionDependencies(location: Location<PlayerId, LocationType>, context: Context) {
-    return [getRowSpecies(context.rules as CuBirdsRules, location.id as number).join(), getSelectedSpecies(context.rules as CuBirdsRules), getRowPage(context.rules as CuBirdsRules, location.id as number)]
+    return [
+      getRowSpecies(context.rules as CuBirdsRules, location.id as number).join(),
+      getSelectedSpecies(context.rules as CuBirdsRules),
+      getRowPage(context.rules as CuBirdsRules, location.id as number)
+    ]
   }
 
   private getPlaces(row: number, rules: CuBirdsRules) {

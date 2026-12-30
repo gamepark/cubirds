@@ -4,6 +4,7 @@ import { PlayerId } from '@gamepark/cubirds/PlayerId'
 import { Locator } from '@gamepark/react-game'
 import { collectionLocator } from './CollectionLocator'
 import { flockLocator } from './FlockLocator'
+import { flockNumbersLocator } from './FlockNumbersLocator'
 import { handLocator } from './HandLocator'
 import { discardPileLocator, drawPileLocator } from './PileLocators'
 import { rowLocator } from './RowLocator'
@@ -14,5 +15,6 @@ export const Locators: Partial<Record<LocationType, Locator<PlayerId, MaterialTy
   [LocationType.Row]: rowLocator,
   [LocationType.Hand]: handLocator,
   [LocationType.Flock]: flockLocator,
-  [LocationType.Collection]: collectionLocator
+  [LocationType.Collection]: collectionLocator,
+  [LocationType.FlockNumbers]: flockNumbersLocator
 }

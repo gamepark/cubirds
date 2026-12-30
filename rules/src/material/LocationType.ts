@@ -7,5 +7,7 @@ export enum LocationType {
   /** The birds of a species that a player reveals to complete a flock: the id is how many they are, x their rank */
   Flock,
   /** The birds in front of a player: the id is the species */
-  Collection
+  Collection,
+  /** The numbers printed on a card, only for the tutorial that shows them */
+  FlockNumbers
 }

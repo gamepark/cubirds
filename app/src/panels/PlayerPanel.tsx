@@ -14,6 +14,8 @@ import { useTableLayout } from '../locators/useTableLayout'
 import { cardRadius, cardRatio } from '../material/cardSize'
 import { displayFont, getPlayerColor, hoverShade, muted, navy } from '../theme/colors'
 import { activeFrameCss, activeTabCss, frameCss, tabCss } from '../theme/frameCss'
+import { getPanelPart } from '../tutorial/tutorialFocus'
+import { useDimmed } from '../tutorial/useDimmed'
 import { getHandIcon, handCountWidth, handIconGap } from './handIcon'
 import { SpeciesCount } from './SpeciesCount'
 import { getShownSpecies, getSpeciesGrid, isCompactPanel } from './speciesPlace'
@@ -25,19 +27,21 @@ export const PlayerPanel: FC<{ player: PlayerId }> = ({ player }) => {
   const me = usePlayerId<PlayerId>()
   const name = usePlayerName(player)
   const layout = useTableLayout()
+  const dimmed = useDimmed(getPanelPart(player))
   if (!rules) return null
   const { isPortrait } = layout
   const rect = getPlayerPanel(rules.players, player, me)
   const collection = new CollectionHelper(rules, player)
   const cards = new HandHelper(rules, player).cards.length
   const handIcon = getHandIcon(rect, layout)
-  const isActive = rules.isTurnToPlay(player)
+  // The tutorial has its own turns: the player reads during the turn of the opponent
+  const isActive = rules.game.rule?.player === player
   const players = rules.players.length
   const isCompact = isCompactPanel(players, layout)
   const shown = getShownSpecies(collection, players, layout)
   const { top, side, columns, cellHeight, icon } = getSpeciesGrid(rect, shown, players, layout)
   return (
-    <div css={panelCss} style={{ left: `${rect.x}em`, top: `${rect.y - layout.table.yMin}em`, width: `${rect.width}em`, height: `${rect.height}em` }}>
+    <div css={[panelCss, dimmed]} style={{ left: `${rect.x}em`, top: `${rect.y - layout.table.yMin}em`, width: `${rect.width}em`, height: `${rect.height}em` }}>
       <div css={[tabCss, isPortrait ? wideTabCss : nameTabCss, isActive && activeTabCss]}>
         <span css={nameCss}>{name}</span>
         {isActive && !isPortrait && <PlayerTimer playerId={player} customStyle={[blinkOnRunningTimeout]} css={timerCss} />}

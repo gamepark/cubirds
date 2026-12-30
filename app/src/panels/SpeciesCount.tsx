@@ -64,7 +64,9 @@ const pop = keyframes`
   70% { transform: scale(1.6); background: ${grassDark}; }
 `
 
+/** Over the birds beside it while it is big */
 const popCss = css`
+  z-index: 1;
   animation: ${pop} 1.6s ease-out;
 
   @media (prefers-reduced-motion: reduce) {

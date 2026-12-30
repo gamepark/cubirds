@@ -55,6 +55,9 @@ const getLandscape = (width: number): TableLayout => {
   const area = { x: 15.5, y: 8.4, width: panels.x - 17, height: 65 }
   const rows = getRowRects(area, 0.8)
   const handCard = 14.4
+  // Under the rows, on the same axis: it stops before the buttons
+  const { x: axis } = getCenter(area)
+  const handWidth = 2 * (panels.x - 2 - axis)
   const pileCard = 11
   return {
     isPortrait: false,
@@ -64,7 +67,7 @@ const getLandscape = (width: number): TableLayout => {
     rows,
     rowCard: rows[0].height * cardRatio,
     rowEnd: 9,
-    hand: { x: 2, y: 79.3, width: panels.x - 4, height: handCard / cardRatio },
+    hand: { x: axis - handWidth / 2, y: 79.3, width: handWidth, height: handCard / cardRatio },
     handCard,
     handRise: 2.2,
     drawPile: { x: 8, y: 21 },

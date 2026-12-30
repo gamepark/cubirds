@@ -19,7 +19,7 @@ export type Action = {
   auto?: number
 }
 
-/** In seconds: without any possible flock, or once it is done, there is nothing left to decide. There is still time to undo */
+/** In seconds: without any possible flock, or once it is done, there is nothing left to decide. There is still time to undo. In the tutorial, it only starts once the text is closed */
 const autoEndDelay = 8
 
 /** The choices of my turn that are not made on a card. None while the birds move: a move could already be on its way */
@@ -31,8 +31,6 @@ export const useActions = (): Action[] => {
   if (!rules || !isMine || isMoving) return []
   const birds = moves.find(isMoveItemsAtOnce)
   const end = moves.find(isCustomMoveType(CustomMoveType.EndTurn))
-  // The tutorial waits for the player, who is reading
-  const delay = rules.game.tutorial ? undefined : autoEndDelay
   switch (rules.game.rule?.id) {
     case RuleId.DrawCards: {
       const decline = moves.find(isCustomMoveType(CustomMoveType.DeclineCards))
@@ -43,9 +41,9 @@ export const useActions = (): Action[] => {
     }
     case RuleId.CompleteFlock:
       // The flocks have their own buttons, over the birds of the hand
-      return end ? [{ move: end, label: t('action.end', 'End the turn'), isMain: !birds, auto: birds ? undefined : delay }] : []
+      return end ? [{ move: end, label: t('action.end', 'End the turn'), isMain: !birds, auto: birds ? undefined : autoEndDelay }] : []
     case RuleId.EndTurn:
-      return end ? [{ move: end, label: t('action.end', 'End the turn'), isMain: true, auto: delay }] : []
+      return end ? [{ move: end, label: t('action.end', 'End the turn'), isMain: true, auto: autoEndDelay }] : []
     default:
       return []
   }

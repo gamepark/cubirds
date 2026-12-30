@@ -203,6 +203,11 @@ export const theme: Partial<GameTheme> = {
         font-size: 1.15em;
       }
     `,
+    // What slides is cut at its edge: room for the shadow of a button on the last line
+    content: css`
+      margin-bottom: -0.7em;
+      padding-bottom: 0.7em;
+    `,
     closeIcon: windowIcon,
     backIcon: windowIcon,
     helpLayout: css`

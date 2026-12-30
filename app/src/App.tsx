@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { GameDisplay } from './GameDisplay'
 import { HeaderFit } from './headers/HeaderFit'
 import { Headers } from './headers/Headers'
+import { loadingCss } from './theme'
 
 /** The table is shown even when an image cannot be loaded: in milliseconds */
 const maxLoadingTime = 30000
@@ -25,7 +26,7 @@ export function App() {
   return (
     <>
       {!!game && <GameDisplay />}
-      <MaterialLoadingScreen display={loading} onImagesLoad={onImagesLoad} />
+      <MaterialLoadingScreen css={loadingCss} display={loading} onImagesLoad={onImagesLoad} />
       <HeaderFit>
         <MaterialHeader rulesStepsHeaders={Headers} loading={loading} />
       </HeaderFit>

@@ -33,15 +33,25 @@ import { wireImage } from './wireCss'
 const portrait = '@media (orientation: portrait)'
 const getTableImage = (picture: string) => `linear-gradient(${tableVeil}, ${tableVeil}), url(${picture})`
 
-/** The table: the sky and the meadow of the cards */
+/** The sky and the meadow of the cards */
+const tableCss = css`
+  background: ${getTableImage(day)} center bottom / cover ${tableColor};
+
+  ${portrait} {
+    background-image: ${getTableImage(dayPortrait)};
+  }
+`
+
 export const backgroundCss = css`
   #root {
-    background: ${getTableImage(day)} center bottom / cover ${tableColor};
-
-    ${portrait} {
-      background-image: ${getTableImage(dayPortrait)};
-    }
+    ${tableCss};
   }
+`
+
+/** The same picture as the table, that appears behind it */
+export const loadingCss = css`
+  ${tableCss};
+  color: ${navyDark};
 `
 
 const windowIcon = css`

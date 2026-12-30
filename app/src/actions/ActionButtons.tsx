@@ -4,7 +4,7 @@ import { FC } from 'react'
 import { layers } from '../locators/layers'
 import { TableLayout } from '../locators/TableLayout'
 import { useTableLayout } from '../locators/useTableLayout'
-import { cloudButton, lowScreen } from '../theme/buttonCss'
+import { cloudButton, fingerArea } from '../theme/buttonCss'
 import { useActions } from './useActions'
 
 /** Always beside my hand, where nothing is covered: the header only has a sentence, that can be long in some languages */
@@ -15,7 +15,13 @@ export const ActionButtons: FC = () => {
   return (
     <div css={getPlaceCss(layout)}>
       {actions.map(({ move, label, isMain, auto }) => (
-        <PlayMoveButton key={label} move={move} auto={auto} css={[!isMain && cloudButton, buttonCss, auto && countdownCss]} style={{ fontSize: `${layout.isPortrait ? 2.1 : 2.8}em` }}>
+        <PlayMoveButton
+          key={label}
+          move={move}
+          auto={auto}
+          css={[!isMain && cloudButton, buttonCss, auto && countdownCss]}
+          style={{ fontSize: `${layout.isPortrait ? 2.1 : 2.8}em` }}
+        >
           {label}
         </PlayMoveButton>
       ))}
@@ -33,32 +39,17 @@ const getPlaceCss = ({ table, actions }: TableLayout) => css`
   display: grid;
   justify-content: center;
   align-content: center;
-  gap: 1em;
-
-  /* A phone held sideways: the buttons are small, the space between them is for the fingers */
-  ${lowScreen} {
-    gap: 3em;
-  }
+  /* The areas for the fingers do not cover the other button */
+  gap: max(1em, 12px);
   pointer-events: none;
   transform: translateZ(${layers.label}em);
 `
 
 const buttonCss = css`
-  position: relative;
+  ${fingerArea};
   padding: 0.55em 1.1em;
   line-height: 1.1;
   pointer-events: auto;
-
-  /* A finger needs more */
-  &::before {
-    content: '';
-    position: absolute;
-    inset: -0.2em 0;
-
-    ${lowScreen} {
-      inset: -0.5em 0;
-    }
-  }
 `
 
 /** The framework writes the seconds left at the end of the button: with the same margin as the text on the other side */

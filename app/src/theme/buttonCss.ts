@@ -1,8 +1,28 @@
 import { css } from '@emotion/react'
 import { cloud, cloudShade, disabled, navy, orange, orangeDark, orangeDarkHover, orangeEdge, orangeHover, shadow, shine, softShadow, textFont } from './colors'
 
-/** A phone held sideways */
-export const lowScreen = '@media (orientation: landscape) and (max-height: 500px)'
+/** What a finger needs, whatever the size of the button on the screen */
+const fingerSize = '44px'
+
+/** The area that answers to the finger, around a small button. A large one keeps its own size */
+export const fingerArea = css`
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: min(0px, (100% - ${fingerSize}) / 2) 0;
+  }
+`
+
+/** The same, only over the button: there are cards under it */
+export const fingerAreaAbove = css`
+  ${fingerArea};
+
+  &::before {
+    inset: min(0px, 100% - ${fingerSize}) 0 0;
+  }
+`
 
 const baseCss = css`
   border: none;

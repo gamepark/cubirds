@@ -3,6 +3,9 @@ import { getTableLayout } from '../locators/TableLayout'
 import { cardWidth } from '../material/cardSize'
 import { getFlightPlace, getLastBeat, getTakeOffDuration, getTakeOffProgress, getWingsStart, beatDuration } from './flight'
 
+/** The birds still fly to their place without it: only the wings stop */
+const withMotion = '@media (prefers-reduced-motion: no-preference)'
+
 const steps = Array.from({ length: 25 }, (_, index) => index / 24)
 
 /** The wings are open flat every half beat. The strength is a part of the full movement */
@@ -26,7 +29,9 @@ const getScale = (rank: number, count: number) => getFlightPlace(rank, count, ge
 const getBeat = (rank: number, count: number) => {
   const beat = getFrames(getScale(rank, count), (time) => ({ beat: time, strength: 1 }))
   return css`
-    animation: ${beat} ${toSeconds(beatDuration)} linear ${toSeconds(getWingsStart(rank, count))} infinite;
+    ${withMotion} {
+      animation: ${beat} ${toSeconds(beatDuration)} linear ${toSeconds(getWingsStart(rank, count))} infinite;
+    }
   `
 }
 
@@ -46,10 +51,12 @@ export const getTakeOffWings = (rank: number, count: number, isMine: boolean) =>
   })
   const beat = getFrames(scale, (time) => ({ beat: time, strength: 1 }))
   return css`
-    && > * > * {
-      animation:
-        ${spread} ${toSeconds(start)} linear,
-        ${beat} ${toSeconds(beatDuration)} linear ${toSeconds(start)} infinite;
+    ${withMotion} {
+      && > * > * {
+        animation:
+          ${spread} ${toSeconds(start)} linear,
+          ${beat} ${toSeconds(beatDuration)} linear ${toSeconds(start)} infinite;
+      }
     }
   `
 }

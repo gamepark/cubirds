@@ -1,6 +1,9 @@
 import { css } from '@emotion/react'
 import { cloud, cloudShade, disabled, navy, orange, orangeDark, orangeDarkHover, orangeEdge, orangeHover, shadow, shine, softShadow, textFont } from './colors'
 
+/** A phone held sideways */
+export const lowScreen = '@media (orientation: landscape) and (max-height: 500px)'
+
 const baseCss = css`
   border: none;
   border-radius: 2em;

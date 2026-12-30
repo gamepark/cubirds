@@ -4,7 +4,7 @@ import { FC } from 'react'
 import { layers } from '../locators/layers'
 import { TableLayout } from '../locators/TableLayout'
 import { useTableLayout } from '../locators/useTableLayout'
-import { cloudButton } from '../theme/buttonCss'
+import { cloudButton, lowScreen } from '../theme/buttonCss'
 import { useActions } from './useActions'
 
 /** Always beside my hand, where nothing is covered: the header only has a sentence, that can be long in some languages */
@@ -34,6 +34,11 @@ const getPlaceCss = ({ table, actions }: TableLayout) => css`
   justify-content: center;
   align-content: center;
   gap: 1em;
+
+  /* A phone held sideways: the buttons are small, the space between them is for the fingers */
+  ${lowScreen} {
+    gap: 3em;
+  }
   pointer-events: none;
   transform: translateZ(${layers.label}em);
 `
@@ -49,6 +54,10 @@ const buttonCss = css`
     content: '';
     position: absolute;
     inset: -0.2em 0;
+
+    ${lowScreen} {
+      inset: -0.5em 0;
+    }
   }
 `
 

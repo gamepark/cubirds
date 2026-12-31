@@ -50,7 +50,12 @@ export const orangeButton = css`
   color: ${cloud};
   text-shadow: 0 0.06em 0.1em ${orangeEdge};
 
-  &:where(:hover:not(:disabled)) {
+  /* Game Park gives a pale background to the buttons of its windows */
+  &:focus:not(:disabled) {
+    background: linear-gradient(${orange}, ${orangeDark});
+  }
+
+  &:hover:not(:disabled) {
     background: linear-gradient(${orangeHover}, ${orangeDarkHover});
   }
 
@@ -72,6 +77,10 @@ export const dangerButton = css`
   color: ${cloud};
   text-shadow: none;
 
+  &:focus:not(:disabled) {
+    background: linear-gradient(${red}, ${redDark});
+  }
+
   &:hover:not(:disabled) {
     background: linear-gradient(${redHover}, ${red});
   }
@@ -88,7 +97,11 @@ export const cloudButton = css`
   color: ${navy};
   text-shadow: none;
 
-  &:where(:hover:not(:disabled)) {
+  &:focus:not(:disabled) {
+    background: linear-gradient(${cloud}, ${cloudShade});
+  }
+
+  &:hover:not(:disabled) {
     background: ${cloud};
   }
 `

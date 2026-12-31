@@ -5,6 +5,7 @@ import { headerFitVariable } from './headerFit'
 import dayPortrait from '../images/table/day-portrait.jpg'
 import { journal } from './journal'
 import { bandCss } from './bannerCss'
+import { landscapePhone, portrait } from './media'
 import { dangerButton, orangeButton } from './buttonCss'
 import {
   cloud,
@@ -30,7 +31,6 @@ import {
 } from './colors'
 import { wireImage } from './wireCss'
 
-const portrait = '@media (orientation: portrait)'
 const getTableImage = (picture: string) => `linear-gradient(${tableVeil}, ${tableVeil}), url(${picture})`
 
 /** The sky and the meadow of the cards */
@@ -83,6 +83,15 @@ const cornerButton = css`
   > svg {
     color: ${navy};
   }
+
+  /* A finger needs more */
+  ${landscapePhone} {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 -0.9em;
+    }
+  }
 `
 
 const mainButton = css`
@@ -103,6 +112,26 @@ const titleBand = css`
     font: ${displayFont};
     font-size: 1.3em;
     line-height: 1.2;
+  }
+`
+
+/** The time spent by each player: a table under the title */
+const timeStats = css`
+  && > h2 {
+    ${titleBand};
+    padding-inline: 2em;
+  }
+
+  /* The cells touch, unlike the buttons of the other messages */
+  && > div:last-child {
+    gap: 0;
+  }
+
+  /* On the title */
+  > svg {
+    ${windowIcon};
+    top: 1.2em;
+    right: 1.2em;
   }
 `
 
@@ -278,5 +307,6 @@ export const theme: Partial<GameTheme> = {
       }
     `
   },
+  timeStats: { container: timeStats, thinkBackground: mist, waitBackground: cloud },
   playerPanel: { activeRingColors: [orange, navy] }
 }

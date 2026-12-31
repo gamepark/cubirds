@@ -14,6 +14,7 @@ import { useTableLayout } from '../locators/useTableLayout'
 import { cardRatio } from '../material/cardSize'
 import { getSpeciesName } from '../species/speciesNames'
 import { cloud, displayFont, grassDark, navy, softShadow } from '../theme/colors'
+import { landscapePhone } from '../theme/media'
 import { useDimmed } from '../tutorial/useDimmed'
 import { getHandGroups } from './handPlaces'
 import { getSelectedSpecies } from './selection'
@@ -101,6 +102,12 @@ const flockButtonCss = css`
     content: '';
     position: absolute;
     inset: -1em 0 0;
+  }
+
+  ${landscapePhone} {
+    &::before {
+      inset: -2em 0 0;
+    }
   }
 `
 

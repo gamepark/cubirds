@@ -1,5 +1,23 @@
 import { css } from '@emotion/react'
-import { cloud, cloudShade, disabled, navy, orange, orangeDark, orangeDarkHover, orangeEdge, orangeHover, shadow, shine, softShadow, textFont } from './colors'
+import {
+  cloud,
+  cloudShade,
+  disabled,
+  navy,
+  orange,
+  orangeDark,
+  orangeDarkHover,
+  orangeEdge,
+  orangeHover,
+  red,
+  redDark,
+  redEdge,
+  redHover,
+  shadow,
+  shine,
+  softShadow,
+  textFont
+} from './colors'
 
 const baseCss = css`
   border: none;
@@ -41,6 +59,21 @@ export const orangeButton = css`
     box-shadow: none;
     text-shadow: none;
     cursor: default;
+  }
+`
+
+/** What cannot be taken back: over the orange button, only the colors change */
+export const dangerButton = css`
+  background: linear-gradient(${red}, ${redDark});
+  box-shadow:
+    inset 0 0.08em 0 ${shine},
+    0 0.14em 0 ${redEdge},
+    0 0.3em 0.5em ${shadow};
+  color: ${cloud};
+  text-shadow: none;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(${redHover}, ${red});
   }
 `
 

@@ -22,6 +22,7 @@ export const grassDark = '#4f7d17'
 export const red = '#c8322b'
 export const redDark = '#96211b'
 export const redHover = '#dd4a42'
+export const redEdge = '#6b1510'
 export const disabled = '#a9b9c4'
 /** The wire of the fences */
 export const wire = '#b9c8d3'

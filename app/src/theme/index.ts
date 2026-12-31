@@ -5,7 +5,7 @@ import { headerFitVariable } from './headerFit'
 import dayPortrait from '../images/table/day-portrait.jpg'
 import { journal } from './journal'
 import { bandCss } from './bannerCss'
-import { orangeButton } from './buttonCss'
+import { dangerButton, orangeButton } from './buttonCss'
 import {
   cloud,
   cloudShade,
@@ -198,6 +198,7 @@ export const theme: Partial<GameTheme> = {
     color: navy,
     navigation: BottomBarNavigation,
     buttons: orangeButton,
+    dangerButtons: dangerButton,
     container: css`
       border: none;
       border-radius: 1em;

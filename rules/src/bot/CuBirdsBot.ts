@@ -1,4 +1,4 @@
-import { Bot, getEnumValues, isCustomMove, isMoveItemsAtOnce, MaterialGame, MaterialMove, MoveItemsAtOnce } from '@gamepark/rules-api'
+import { Bot, getEnumValues, isCustomMove, isCustomMoveType, isMoveItemsAtOnce, MaterialGame, MaterialMove, MoveItemsAtOnce } from '@gamepark/rules-api'
 import { countBy, maxBy, sample, sumBy } from 'es-toolkit'
 import { CuBirdsRules } from '../CuBirdsRules'
 import { CollectionHelper, familySize } from '../helpers/CollectionHelper'
@@ -9,6 +9,7 @@ import { LocationType } from '../material/LocationType'
 import { MaterialType } from '../material/MaterialType'
 import { getFlockGain, Species, SpeciesDescriptions } from '../material/Species'
 import { PlayerId } from '../PlayerId'
+import { CustomMoveType } from '../rules/CustomMoveType'
 import { botError } from './level'
 
 type Game = MaterialGame<PlayerId, MaterialType, LocationType>
@@ -38,6 +39,9 @@ export class CuBirdsBot extends Bot<Game, Move, PlayerId> {
 
     const best = maxBy(legalMoves.filter(isMoveItemsAtOnce) as GroupMove[], (move) => this.evaluate(rules, move) + Math.random() * this.error)
     if (best) return [best]
+
+    const draw = legalMoves.find(isCustomMoveType(CustomMoveType.DrawCards))
+    if (draw) return [draw]
 
     const other = sample(legalMoves.filter(isCustomMove)) as Move | undefined
     return other ? [other] : []

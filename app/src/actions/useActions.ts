@@ -33,9 +33,11 @@ export const useActions = (): Action[] => {
   const end = moves.find(isCustomMoveType(CustomMoveType.EndTurn))
   switch (rules.game.rule?.id) {
     case RuleId.DrawCards: {
+      // The draw pile is empty: the discard pile is shuffled first
+      const draw = birds ?? moves.find(isCustomMoveType(CustomMoveType.DrawCards))
       const decline = moves.find(isCustomMoveType(CustomMoveType.DeclineCards))
       return [
-        ...(birds ? [{ move: birds, label: t('action.draw', 'Draw 2 cards'), isMain: true }] : []),
+        ...(draw ? [{ move: draw, label: t('action.draw', 'Draw 2 cards'), isMain: true }] : []),
         ...(decline ? [{ move: decline, label: t('action.decline', 'Do not draw'), isMain: false }] : [])
       ]
     }

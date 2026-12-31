@@ -171,12 +171,32 @@ describe('Draw cards', () => {
     expect(rules.remind(Memory.MissingCards)).toBeUndefined()
   })
 
-  it('shuffles the discard pile first, when the draw pile is already empty', () => {
+  it('only shuffles the discard pile for a player who wants cards', () => {
     const rules = setTable({ ...table, hands: [[Magpie, Robin], [Duck]], drawPile: [], discardPile: [Owl, Owl, Owl] })
     lay(rules, Magpie, 1, Side.Left)
     expect(rules.getLegalMoves(1)).toHaveLength(2)
-    draw(rules)
+    expect(getBirds(rules, LocationType.DrawPile)).toEqual([])
+    custom(rules, CustomMoveType.DrawCards)
     expect(hand(rules)).toHaveLength(3)
+    expect(getBirds(rules, LocationType.DrawPile)).toEqual([Owl])
+    expect(rules.game.rule?.id).toBe(RuleId.CompleteFlock)
+  })
+
+  it('leaves the piles as they are for a player who declines', () => {
+    const rules = setTable({ ...table, hands: [[Magpie, Robin], [Duck]], drawPile: [], discardPile: [Owl, Owl, Owl] })
+    lay(rules, Magpie, 1, Side.Left)
+    custom(rules, CustomMoveType.DeclineCards)
+    expect(hand(rules)).toEqual([Robin])
+    expect(getBirds(rules, LocationType.DiscardPile)).toEqual([Owl, Owl, Owl])
+    expect(rules.game.rule?.id).toBe(RuleId.CompleteFlock)
+  })
+
+  it('gives the only card there is', () => {
+    const rules = setTable({ ...table, hands: [[Magpie, Robin], [Duck]], drawPile: [], discardPile: [Owl] })
+    lay(rules, Magpie, 1, Side.Left)
+    custom(rules, CustomMoveType.DrawCards)
+    expect(hand(rules).sort()).toEqual([Owl, Robin])
+    expect(rules.game.rule?.id).toBe(RuleId.CompleteFlock)
   })
 
   it('is skipped without any card to draw', () => {

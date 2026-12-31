@@ -14,17 +14,22 @@ export const cardsToDraw = 2
 /** The player surrounded nothing: they may take the first 2 cards of the draw pile */
 export class DrawCardsRule extends BirdRule {
   onRuleStart(): Move[] {
-    if (this.drawPile.length) return []
-    return this.discardPile.length ? this.reshuffle() : this.next()
+    return this.drawPile.length || this.discardPile.length ? [] : this.next()
   }
 
   getPlayerMoves(): Move[] {
-    if (!this.drawPile.length) return []
-    return [this.draw(cardsToDraw), this.customMove(CustomMoveType.DeclineCards)]
+    // An empty draw pile is only made again if the player wants cards
+    const draw = this.drawPile.length ? this.draw(cardsToDraw) : this.customMove(CustomMoveType.DrawCards)
+    return [draw, this.customMove(CustomMoveType.DeclineCards)]
   }
 
   onCustomMove(move: CustomMove): Move[] {
-    return isCustomMoveType(CustomMoveType.DeclineCards)(move) ? this.next() : []
+    if (isCustomMoveType(CustomMoveType.DeclineCards)(move)) return this.next()
+    if (isCustomMoveType(CustomMoveType.DrawCards)(move)) {
+      this.memorize(Memory.MissingCards, cardsToDraw)
+      return this.reshuffle()
+    }
+    return []
   }
 
   afterItemMove(move: ItemMove<PlayerId, MaterialType, LocationType>): Move[] {
@@ -39,10 +44,9 @@ export class DrawCardsRule extends BirdRule {
     return super.afterItemMove(move)
   }
 
-  /** Either before the player decides, or between 2 cards */
+  /** Either before the first card, or between the 2 */
   protected onReshuffled(): Move[] {
-    const missing = this.remind<number | undefined>(Memory.MissingCards)
-    return missing ? [this.draw(missing)] : []
+    return [this.draw(this.remind<number>(Memory.MissingCards))]
   }
 
   private draw(quantity: number): Move {

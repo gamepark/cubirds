@@ -415,7 +415,7 @@ __metadata:
     "@fortawesome/free-regular-svg-icons": "npm:^7.3.1"
     "@fortawesome/free-solid-svg-icons": "npm:^7.3.1"
     "@fortawesome/react-fontawesome": "npm:^3.5.0"
-    "@gamepark/react-game": "npm:~7.11.0"
+    "@gamepark/react-game": "npm:~7.11.1"
     "@gamepark/rules-api": "npm:~7.11.0"
     "@types/node": "npm:^26.6.11"
     "@types/react": "npm:^19.3.3"
@@ -449,9 +449,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@gamepark/react-client@npm:^7.11.0":
-  version: 7.11.0
-  resolution: "@gamepark/react-client@npm:7.11.0"
+"@gamepark/react-client@npm:^7.11.1":
+  version: 7.11.1
+  resolution: "@gamepark/react-client@npm:7.11.1"
   dependencies:
     "@gamepark/api-types": "npm:^1.0.6"
     "@reduxjs/toolkit": "npm:^2.17.0"
@@ -469,18 +469,18 @@ __metadata:
     es-toolkit: ^1.44.0
     react: ^19.2.4
     react-redux: ^9.2.0
-  checksum: 10c0/e77f03ffc809546fb06adab3c0e94aae739b4c65fcdc74fffce3cb687683197a8a9c2be38d3c141019e8ddd889c3e2190c59f52e065ee72cfe1477924b73b9cc
+  checksum: 10c0/1eaef19da0e04d6395c55822517f26416a7c799d22c9e2f9e9a5ff459d6c3643aa465743273a9cab6097fa6051a6899abbf4d277e7af8533c3609220abfc3800
   languageName: node
   linkType: hard
 
-"@gamepark/react-game@npm:~7.11.0":
-  version: 7.11.0
-  resolution: "@gamepark/react-game@npm:7.11.0"
+"@gamepark/react-game@npm:~7.11.1":
+  version: 7.11.1
+  resolution: "@gamepark/react-game@npm:7.11.1"
   dependencies:
     "@datadog/browser-logs": "npm:^7.22.0"
     "@dnd-kit/modifiers": "npm:^9.0.0"
     "@gamepark/avataaars": "npm:^3.0.0"
-    "@gamepark/react-client": "npm:^7.11.0"
+    "@gamepark/react-client": "npm:^7.11.1"
     "@trpc/client": "npm:^11.37.2"
     "@trpc/server": "npm:^11.37.2"
     dayjs: "npm:^1.11.23"
@@ -509,7 +509,7 @@ __metadata:
     react-i18next: 18.x
     react-redux: 9.x
     typescript: ">=5.7.2"
-  checksum: 10c0/ec6d71ca0e98ade58a0ef6e7ce6b69ef698d33b7c3b3c452c8b4acc33b7dc47ceb460020ac5e3411f97cd86b09910e22325b95f1112fd1f5cd90790c29f0a772
+  checksum: 10c0/3253d436a0170253e3f6bc27f5168ae080e02ae651110e3529f7f39bc06af7f88bba1035ec0e72b95449165f4d82ca8088d9c938947533f066bac95a62564efc
   languageName: node
   linkType: hard
 

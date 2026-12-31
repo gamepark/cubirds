@@ -93,7 +93,7 @@
   "log.round.you": "Sie haben keine Karte mehr: Ende von Runde {round}",
   "score.species": "Arten",
   "score.birds": "Vögel",
-  "result.tie": "Nicht genug Karten: geteilter Sieg mit {birds} Vögeln",
+  "result.tie": "Nicht genug Karten: geteilter Sieg mit {birds, plural, one {# Vogel} other {# Vögeln}}",
   "result.species.you": "Sieg! Sie haben 7 verschiedene Arten",
   "result.species": "{player} gewinnt mit 7 verschiedenen Arten",
   "result.families.you": "Sieg! Sie haben 2 Arten mit 3 Vögeln",

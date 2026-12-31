@@ -93,7 +93,7 @@
   "log.round.you": "Vous n’avez plus de carte : fin de la manche {round}",
   "score.species": "Espèces",
   "score.birds": "Oiseaux",
-  "result.tie": "Plus assez de cartes : victoire partagée avec {birds} oiseaux",
+  "result.tie": "Plus assez de cartes : victoire partagée avec {birds, plural, one {# oiseau} other {# oiseaux}}",
   "result.species.you": "Victoire ! Vous avez 7 espèces différentes",
   "result.species": "{player} gagne avec 7 espèces différentes",
   "result.families.you": "Victoire ! Vous avez 2 espèces de 3 oiseaux",

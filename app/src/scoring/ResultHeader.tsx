@@ -13,7 +13,7 @@ export const ResultHeader = () => {
   const player = usePlayerName(winners[0])
   if (!rules || !winners.length) return null
   const collection = new CollectionHelper(rules, winners[0])
-  if (winners.length > 1) return <>{t('result.tie', { defaultValue: 'No more cards: the victory is shared with {birds} birds', birds: collection.birds })}</>
+  if (winners.length > 1) return <>{t('result.tie', { defaultValue: 'No more cards: the victory is shared with {birds, plural, one {# bird} other {# birds}}', birds: collection.birds })}</>
   const isMine = winners[0] === me
   if (collection.hasAllSpecies) return <>{isMine ? t('result.species.you', 'Victory! You have 7 different species') : t('result.species', { defaultValue: '{player} wins with 7 different species', player })}</>
   if (collection.hasFamilies) return <>{isMine ? t('result.families.you', 'Victory! You have 2 species of 3 birds') : t('result.families', { defaultValue: '{player} wins with 2 species of 3 birds', player })}</>

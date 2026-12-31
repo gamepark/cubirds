@@ -93,7 +93,7 @@
   "log.round.you": "You have no card left: end of round {round}",
   "score.species": "Species",
   "score.birds": "Birds",
-  "result.tie": "No more cards: the victory is shared with {birds} birds",
+  "result.tie": "No more cards: the victory is shared with {birds, plural, one {# bird} other {# birds}}",
   "result.species.you": "Victory! You have 7 different species",
   "result.species": "{player} wins with 7 different species",
   "result.families.you": "Victory! You have 2 species of 3 birds",

@@ -93,7 +93,7 @@
   "log.round.you": "Se ha quedado sin cartas: fin de la ronda {round}",
   "score.species": "Especies",
   "score.birds": "Aves",
-  "result.tie": "No quedan cartas suficientes: victoria compartida con {birds} aves",
+  "result.tie": "No quedan cartas suficientes: victoria compartida con {birds, plural, one {# ave} other {# aves}}",
   "result.species.you": "¡Victoria! Tiene 7 especies diferentes",
   "result.species": "{player} gana con 7 especies diferentes",
   "result.families.you": "¡Victoria! Tiene 2 especies de 3 aves",

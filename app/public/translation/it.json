@@ -93,7 +93,7 @@
   "log.round.you": "Lei non ha più carte: fine del round {round}",
   "score.species": "Specie",
   "score.birds": "Uccelli",
-  "result.tie": "Carte insufficienti: vittoria condivisa con {birds} uccelli",
+  "result.tie": "Carte insufficienti: vittoria condivisa con {birds, plural, one {# uccello} other {# uccelli}}",
   "result.species.you": "Vittoria! Ha 7 specie diverse",
   "result.species": "{player} vince con 7 specie diverse",
   "result.families.you": "Vittoria! Ha 2 specie con 3 uccelli",

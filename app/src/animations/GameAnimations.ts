@@ -2,14 +2,16 @@ import { CuBirdsRules } from '@gamepark/cubirds/CuBirdsRules'
 import { LocationType } from '@gamepark/cubirds/material/LocationType'
 import { MaterialType } from '@gamepark/cubirds/material/MaterialType'
 import { PlayerId } from '@gamepark/cubirds/PlayerId'
-import { MaterialGameAnimations } from '@gamepark/react-game'
-import { isMoveItem, isMoveItemsAtOnce, isShuffle, MaterialMove, MaterialRules } from '@gamepark/rules-api'
+import { MaterialGameAnimations, ShuffleAnimations } from '@gamepark/react-game'
+import { isMoveItem, isMoveItemsAtOnce, ItemMoveType, MaterialMove, MaterialRules } from '@gamepark/rules-api'
 import { startLocator } from '../locators/startLocator'
 import { getHomeDuration, getLeaveDuration, getTakeOffDuration } from './flight'
 import { HomeLocator, LeaveLocator, TakeOffLocator } from './FlightLocators'
 import { countBirds, getFlight, getHomeCss, getLeaveCss, getTakeOffCss } from './flockFlight'
 
 type Move = MaterialMove<PlayerId, MaterialType, LocationType>
+
+type ShuffleAnimation = Parameters<ShuffleAnimations<PlayerId, MaterialType, LocationType>['getItemAnimation']>[1]
 
 const isMoveTo =
   (type: LocationType, from?: LocationType) =>
@@ -61,8 +63,15 @@ class GameAnimations extends MaterialGameAnimations<PlayerId, MaterialType, Loca
 
 export const gameAnimations = new GameAnimations()
 
-// The shuffle protects the secret: there is nothing to see
-gameAnimations.configure((move) => isShuffle(move)).skip()
+// The shuffle of the framework, smaller: the draw pile is at the edge of the screen
+gameAnimations
+  .forMove(ItemMoveType.Shuffle)
+  .itemAnimation((context, animation) =>
+    new ShuffleAnimations<PlayerId, MaterialType, LocationType>(animation.duration, { spread: 0.3, jitter: 0.05 }).getItemAnimation(
+      context,
+      animation as ShuffleAnimation
+    )
+  )
 
 // The flock takes off and flies in a V over the table, for everybody to see it
 gameAnimations.configure(isTakeOff).trajectory((_, move) => getFlight(TakeOffLocator, move))

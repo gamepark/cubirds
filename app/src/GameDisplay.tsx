@@ -14,8 +14,14 @@ import { useNoNativeZoom } from './views/useNoNativeZoom'
 
 const margin = { top: 7, left: 0, right: 0, bottom: 0 }
 
-/** The table is drawn at the size it is first seen. With the usual size, each card takes 32 times the memory of what is seen: an iPhone closes the page */
-const getTableFontSize = ({ table: { yMin, yMax } }: TableLayout) => (100 - margin.top) / (yMax - yMin)
+/**
+ * How much larger than it is first seen the table is drawn. Firefox and Safari only stretch this drawing for the cards that the locators enlarge,
+ * and when the table is zoomed: the cards would be blurred. A phone has less memory for it: an iPhone closes the page when it takes too much
+ */
+const drawnScale = window.matchMedia('(pointer: coarse)').matches ? 1.5 : 2.5
+
+/** With the usual size, each card takes 32 times the memory of what is seen */
+const getTableFontSize = ({ table: { yMin, yMax } }: TableLayout) => ((100 - margin.top) / (yMax - yMin)) * drawnScale
 
 export function GameDisplay() {
   const layout = useTableLayout()

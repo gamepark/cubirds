@@ -1,6 +1,5 @@
+import { Side } from '@gamepark/cubirds/material/Row'
 import { fitTableHeight, getScreen } from '@gamepark/react-game'
-import { Carousel } from '../carousel/Carousel'
-import { CarouselThreshold, isCarouselNeeded } from '../carousel/carouselThreshold'
 import { cardRatio } from '../material/cardSize'
 
 /** Every coordinate is in em, from the top left corner of the screen: the header is over the table */
@@ -19,11 +18,13 @@ export type TableLayout = {
   rowCard: number
   /** The width of the place at an end of a row */
   rowEnd: number
-  /** When a row turns into a carousel, and the width of its cards there. None when the rows are always wide enough */
-  rowCarousel?: { threshold: CarouselThreshold; card: number }
+  /** Under this width of the cards, a row is seen page by page, and they have the 2nd one. None when the rows are always wide enough */
+  rowPages?: { minCard: number; card: number }
   hand: Rect
   /** The width of a card in my hand, while they all fit */
   handCard: number
+  /** Under this width of its cards, my hand is seen page by page, and they have the 2nd one. None when there is always enough room */
+  handPages?: { minCard: number; card: number }
   /** How high the selected birds rise: nothing of the table is covered */
   handRise: number
   drawPile: Point
@@ -93,6 +94,7 @@ export const getPortrait = (height: number): TableLayout => {
   const area = { x: 0.6, y: panels.y + panels.height + 1, width: portraitWidth - 1.2, height: strip.y - panels.y - panels.height - 1.8 }
   const rows = getRowRects(area, 0.7)
   const pileCard = strip.height * cardRatio
+  const rowEnd = 7
   const pileY = strip.y + strip.height / 2
   return {
     isPortrait: true,
@@ -101,10 +103,12 @@ export const getPortrait = (height: number): TableLayout => {
     panels,
     rows,
     rowCard: Math.min(13, rows[0].height * cardRatio),
-    rowEnd: 7,
-    rowCarousel: { threshold: { minSize: 8 }, card: Math.min(10.5, rows[0].height * cardRatio) },
+    rowEnd,
+    rowPages: { minCard: 8, card: Math.min(10.5, rows[0].height * cardRatio) },
     hand,
     handCard,
+    // The 8 species, with 1 bird each, are still entirely seen
+    handPages: { minCard: 6, card: Math.min(10.5, handCard) },
     handRise: 2,
     drawPile: { x: 1 + pileCard / 2, y: pileY },
     discardPile: { x: 7.2 + pileCard * 1.5, y: pileY },
@@ -147,14 +151,11 @@ export const getPanelRect = (index: number, players: number, { isPortrait, panel
 /** In width of a card, between 2 birds of the same species when they are tightened: the cloud with the species stays whole */
 export const minBirdStep = 0.25
 
-/** The same, in a carousel: there is more room */
-const carouselBirdStep = 0.4
+/** The same, when there are pages: there is more room */
+const pagedBirdStep = 0.4
 
-/** A page is the width of the screen, less what is still seen from one page to the next one */
-const getRowCarousel = (row: number, length: number, width: number) => {
-  const pitch = width * 0.8
-  return new Carousel({ name: `row-${row}`, count: 1 + (length - width) / pitch, visible: 1, pitch, width, margin: (width - pitch) / 2 })
-}
+/** Between the edge of the screen and the first or the last card */
+const pagedMargin = 1
 
 /** On a low screen the cards of every row are small: a row is only too long when its own cards are smaller than the others */
 const minRowShrink = 0.8
@@ -171,34 +172,36 @@ const getPlaces = (species: number[], left: number, card: number, step: number) 
 /**
  * The places of the cards of a row, from their species. They are edge to edge and form a single fence.
  * In a long row, the neighbours of the same species are tightened, then the cards are smaller: a species never covers another one.
- * When they would be too small, the row is wider than the screen and seen page by page.
+ * When they would be too small, the row is wider than the screen and seen page by page: these are the places on the first page,
+ * that shows the side where birds were laid last.
  */
-export const getRowPlaces = (row: number, species: number[], layout: TableLayout, chosenPage = 0) => {
-  const { rows, rowCard, rowEnd, rowCarousel, table } = layout
+export const getRowPlaces = (row: number, species: number[], layout: TableLayout, side = Side.Left, isLaying = false) => {
+  const { rows, rowCard, rowEnd, rowPages, table } = layout
   const rect = rows[row - 1]
   const room = rect.width - 2 * rowEnd
   const same = species.filter((bird, index) => index > 0 && bird === species[index - 1]).length
   const others = Math.max(1, species.length - same)
   const step = same ? Math.min(1, Math.max(minBirdStep, (room / rowCard - others) / same)) : 1
   const card = Math.min(rowCard, room / (others + same * step))
-  const center = getCenter(rect)
-  if (rowCarousel && card < rowCard * minRowShrink && isCarouselNeeded(rowCarousel.threshold, species.length, card)) {
-    const width = rowCarousel.card * (others + same * carouselBirdStep)
-    const carousel = getRowCarousel(row, width + 2 * rowEnd, table.xMax)
-    const page = carousel.limit(chosenPage)
-    // The places at both ends are always on the screen, over the cards
+  const { x: center, y } = getCenter(rect)
+  if (rowPages && card < Math.min(rowPages.minCard, rowCard * minRowShrink)) {
+    const width = rowPages.card * (others + same * pagedBirdStep)
+    // The row fills the screen. It only leaves room for the places at both ends while they are shown
+    const margin = isLaying ? rowEnd : pagedMargin
+    const start = side === Side.Left ? margin : table.xMax - margin - width
     return {
-      places: getPlaces(species, rowEnd + carousel.getOffset(page), rowCarousel.card, carouselBirdStep),
-      card: rowCarousel.card,
-      y: center.y,
+      places: getPlaces(species, start, rowPages.card, pagedBirdStep),
+      card: rowPages.card,
+      y,
+      // The places at both ends are always on the screen, over the cards
       left: rowEnd,
       right: table.xMax - rowEnd,
-      center: table.xMax / 2,
-      carousel,
-      page
+      center,
+      /** The whole row, with its margins */
+      length: width + 2 * margin
     }
   }
   const width = card * (others + same * step)
-  const left = center.x - width / 2
-  return { places: getPlaces(species, left, card, step), card, y: center.y, left, right: left + width, center: center.x, page: 0 }
+  const left = center - width / 2
+  return { places: getPlaces(species, left, card, step), card, y, left, right: left + width, center, length: undefined }
 }

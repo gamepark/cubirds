@@ -50,6 +50,12 @@ class BirdCardDescription extends CardDescription<PlayerId, MaterialType, Locati
     return isMoveItemsAtOnce(move) && move.location.type === LocationType.Row && move.indexes.includes(index)
   }
 
+  /** When my hand is seen page by page, a finger that slides turns the page */
+  isHeldToDrag({ location }: Item, { rules, player }: Context) {
+    if (location.type !== LocationType.Hand || player === undefined || location.player !== player) return false
+    return getHandGroups(rules as CuBirdsRules, player, getTableLayout())[0]?.isPaged ?? false
+  }
+
   /** In a hand, a click selects the species. The menu makes the framework select the card, and carries its help */
   getItemMenu(item: Item, context: Context, legalMoves: MaterialMove<PlayerId, MaterialType, LocationType>[]) {
     const rules = context.rules as CuBirdsRules

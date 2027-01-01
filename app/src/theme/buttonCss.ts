@@ -50,12 +50,12 @@ export const orangeButton = css`
   color: ${cloud};
   text-shadow: 0 0.06em 0.1em ${orangeEdge};
 
-  /* Game Park gives a pale background to the buttons of its windows */
-  &:focus:not(:disabled) {
+  /* Game Park gives a pale background to the buttons of its windows. No more weight here: the invisible buttons of the game remove it */
+  &:focus {
     background: linear-gradient(${orange}, ${orangeDark});
   }
 
-  &:hover:not(:disabled) {
+  &:hover {
     background: linear-gradient(${orangeHover}, ${orangeDarkHover});
   }
 

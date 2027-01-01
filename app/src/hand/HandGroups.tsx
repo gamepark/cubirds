@@ -5,7 +5,7 @@ import { LocationType } from '@gamepark/cubirds/material/LocationType'
 import { MaterialType } from '@gamepark/cubirds/material/MaterialType'
 import { getFlockGain, Species, SpeciesDescriptions } from '@gamepark/cubirds/material/Species'
 import { PlayerId } from '@gamepark/cubirds/PlayerId'
-import { PlayMoveButton, useAnimations, useDraggedItem, useLegalMoves, usePlayerId, useRules } from '@gamepark/react-game'
+import { layoutTransition, PlayMoveButton, useAnimations, useDraggedItem, useLegalMoves, usePlayerId, useRules } from '@gamepark/react-game'
 import { isMoveItemsAtOnce, MaterialMove, MoveItemsAtOnce } from '@gamepark/rules-api'
 import { FC } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -17,6 +17,7 @@ import { cloud, displayFont, grassDark, navy, softShadow } from '../theme/colors
 import { landscapePhone } from '../theme/media'
 import { useDimmed } from '../tutorial/useDimmed'
 import { getHandGroups } from './handPlaces'
+import { handLocator } from '../locators/HandLocator'
 import { getSelectedSpecies } from './selection'
 import { useNextHand } from './useNextHand'
 
@@ -39,6 +40,9 @@ export const HandGroups: FC = () => {
   const cards = rules.material(MaterialType.BirdCard)
   const selected = getSelectedSpecies(rules)
   const getFlock = (species: Species) => flocks.find((move) => isMoveItemsAtOnce(move) && getSpecies(cards.getItem<BirdCard>(move.indexes[0]).id) === species)
+  // The groups slide with the cards, when the hand is seen page by page
+  const page = handLocator.getCarouselCssVariable({ type: LocationType.Hand, player: me })
+  const slide = `translateX(${next ? `var(${page}-next, var(${page}, 0em))` : `var(${page}, 0em)`}) translateZ(${layers.hand + 6}em)`
   const nextGroups = next && getHandGroups(next.rules, me, layout)
   return getHandGroups(rules, me, layout).map((group) => {
     const { species } = group
@@ -51,7 +55,7 @@ export const HandGroups: FC = () => {
     const gain = getFlockGain(species, count)
     const { smallFlock, bigFlock } = SpeciesDescriptions[species]
     const top = layout.hand.y + layout.hand.height / 2 - card / cardRatio / 2 - (species === selected ? layout.handRise : 0)
-    const style = { left: `${center}em`, top: `${top - layout.table.yMin}em`, ...(next && { transitionDuration: `${next.duration}s` }) }
+    const style = { left: `${center}em`, top: `${top - layout.table.yMin}em`, transform: slide, ...(next && { transitionDuration: `${next.duration}s` }) }
     if (flock && !isMoving) {
       // In a large hand, the cards are smaller: the whole name would cover the neighbours
       const isShort = 2 * (center - first) + card < (layout.isPortrait ? 13.5 : 16.5)
@@ -87,10 +91,7 @@ const placeCss = css`
   width: 0;
   height: 0;
   align-items: flex-end;
-  transform: translateZ(${layers.hand + 6}em);
-  transition:
-    left 0.2s ease-in-out,
-    top 0.2s ease-in-out;
+  transition: ${layoutTransition(['transform', 'left', 'top'])};
   white-space: nowrap;
 `
 

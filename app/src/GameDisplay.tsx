@@ -1,5 +1,5 @@
-import { Global } from '@emotion/react'
-import { DevToolsHub, GameTable } from '@gamepark/react-game'
+import { css, Global } from '@emotion/react'
+import { DevToolsHub, GameTable, layoutDurationVariable } from '@gamepark/react-game'
 import { ActionButtons } from './actions/ActionButtons'
 import { FlightVeil } from './animations/FlightVeil'
 import { TestStates } from './dev/TestStates'
@@ -9,8 +9,6 @@ import { useTableLayout } from './locators/useTableLayout'
 import { LiveLog } from './logs/LiveLog'
 import { Panels } from './panels/Panels'
 import { PileCounts } from './piles/PileCounts'
-import { RowArrows } from './row/RowArrows'
-import { RowsSwipe } from './row/RowsSwipe'
 import { backgroundCss } from './theme'
 import { useNoNativeZoom } from './views/useNoNativeZoom'
 
@@ -24,31 +22,35 @@ export function GameDisplay() {
   useNoNativeZoom()
   return (
     <>
-      <Global styles={backgroundCss} />
-      <RowsSwipe>
-        <GameTable
-          key={layout.isPortrait ? 0 : layout.table.xMax}
-          {...layout.table}
-          zoom
-          tableFontSize={getTableFontSize(layout)}
-          maxZoom={2}
-          snapToCenter={false}
-          margin={margin}
-        >
-          <PileCounts />
-          <Panels />
-          <RowArrows />
-          <HandGroups />
-          <LiveLog />
-          <ActionButtons />
-          <FlightVeil />
-          {process.env.NODE_ENV === 'development' && (
-            <DevToolsHub fabBottom="0.5em">
-              <TestStates />
-            </DevToolsHub>
-          )}
-        </GameTable>
-      </RowsSwipe>
+      <Global styles={[backgroundCss, layout.rowPages && slowSlideCss]} />
+      <GameTable
+        key={layout.isPortrait ? 0 : layout.table.xMax}
+        {...layout.table}
+        zoom
+        tableFontSize={getTableFontSize(layout)}
+        maxZoom={2}
+        snapToCenter={false}
+        margin={margin}
+      >
+        <PileCounts />
+        <Panels />
+        <HandGroups />
+        <LiveLog />
+        <ActionButtons />
+        <FlightVeil />
+        {process.env.NODE_ENV === 'development' && (
+          <DevToolsHub fabBottom="0.5em">
+            <TestStates />
+          </DevToolsHub>
+        )}
+      </GameTable>
     </>
   )
 }
+
+/** A page of a row is almost as wide as the screen: with the usual 0.2s, it seems to jump. The swipe still sets its own duration on the table */
+const slowSlideCss = css`
+  :root {
+    ${layoutDurationVariable}: 0.4s;
+  }
+`

@@ -2,9 +2,11 @@ import { CuBirdsRules } from '@gamepark/cubirds/CuBirdsRules'
 import { LocationType } from '@gamepark/cubirds/material/LocationType'
 import { MaterialType } from '@gamepark/cubirds/material/MaterialType'
 import { PlayerId } from '@gamepark/cubirds/PlayerId'
-import { ItemContext, Locator } from '@gamepark/react-game'
+import { CarouselLocator, ItemContext, MaterialContext } from '@gamepark/react-game'
 import { Location, MaterialItem } from '@gamepark/rules-api'
-import { getHandGroups } from '../hand/handPlaces'
+import { getStripPages } from '../carousel/strip'
+import { HandArrow } from '../hand/HandArrow'
+import { getHandGroups, getHandStrip } from '../hand/handPlaces'
 import { getSelectedSpecies } from '../hand/selection'
 import { cardWidth } from '../material/cardSize'
 import { getHandIcon } from '../panels/handIcon'
@@ -16,7 +18,7 @@ import { getTableLayout } from './TableLayout'
 type Item = MaterialItem<PlayerId, LocationType>
 type Context = ItemContext<PlayerId, MaterialType, LocationType>
 
-class BirdHandLocator extends Locator<PlayerId, MaterialType, LocationType> {
+class BirdHandLocator extends CarouselLocator<PlayerId, MaterialType, LocationType> {
   /** The hands of the others are numbers on their panels: their cards are only seen when they come or go */
   hide(item: Item, { player }: Context) {
     return item.location.player !== player
@@ -32,6 +34,24 @@ class BirdHandLocator extends Locator<PlayerId, MaterialType, LocationType> {
   private getHand(rules: CuBirdsRules, player: PlayerId) {
     const layout = getTableLayout()
     return { layout, groups: getHandGroups(rules, player, layout), selected: getSelectedSpecies(rules) }
+  }
+
+  /** A hand that is too large for a phone is seen page by page */
+  getCarousel(location: Location<PlayerId, LocationType>, { rules, player }: MaterialContext<PlayerId, MaterialType, LocationType>) {
+    if (player === undefined || location.player !== player) return undefined
+    const { layout, groups } = this.getHand(rules as CuBirdsRules, player)
+    const strip = getHandStrip(groups, layout)
+    if (!strip) return undefined
+    return {
+      ...getStripPages(strip),
+      page: 0,
+      y: layout.hand.y + layout.hand.height / 2,
+      z: layers.hand + 6,
+      cssVariable: this.getCarouselCssVariable(location),
+      arrowSize: 1,
+      showHiddenCount: false,
+      Arrow: HandArrow
+    }
   }
 
   getItemCoordinates({ location: { player } }: Item, context: Context) {
@@ -62,7 +82,10 @@ class BirdHandLocator extends Locator<PlayerId, MaterialType, LocationType> {
 
   getHoverTransform(item: Item, context: Context) {
     if (getSelectedSpecies(context.rules as CuBirdsRules)) return []
-    return getCardHover(this.getItemCoordinates(item, context), this.getCardWidth(context))
+    const { layout, groups } = this.getHand(context.rules as CuBirdsRules, context.player!)
+    const { x, y } = this.getItemCoordinates(item, context)
+    // With pages, only the framework knows where the hand is: the card grows where it lies
+    return getCardHover({ x: groups[0]?.isPaged ? layout.table.xMax / 2 : x, y }, this.getCardWidth(context))
   }
 }
 

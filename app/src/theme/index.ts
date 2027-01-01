@@ -4,7 +4,7 @@ import day from '../images/table/day.jpg'
 import { headerFitVariable } from './headerFit'
 import dayPortrait from '../images/table/day-portrait.jpg'
 import { journal } from './journal'
-import { bandCss } from './bannerCss'
+import { dialogHeaderCss } from './bannerCss'
 import { landscapePhone, portrait } from './media'
 import { dangerButton, orangeButton } from './buttonCss'
 import {
@@ -56,7 +56,8 @@ export const loadingCss = css`
 
 const windowIcon = css`
   box-sizing: border-box;
-  top: 0.36em;
+  /* The wire is under the title */
+  margin-top: -0.12em;
   width: 1.15em;
   height: 1.15em;
   padding: 0.24em;
@@ -99,39 +100,6 @@ const mainButton = css`
 
   > svg:not([data-icon]) {
     fill: ${navy};
-  }
-`
-
-/** A title that can take several lines */
-const titleBand = css`
-  && {
-    ${bandCss};
-    margin: 0 0 0.7em;
-    padding: 0.35em 0.6em 0.75em;
-    border-radius: 0.5em;
-    font: ${displayFont};
-    font-size: 1.3em;
-    line-height: 1.2;
-  }
-`
-
-/** The time spent by each player: a table under the title */
-const timeStats = css`
-  && > h2 {
-    ${titleBand};
-    padding-inline: 2em;
-  }
-
-  /* The cells touch, unlike the buttons of the other messages */
-  && > div:last-child {
-    gap: 0;
-  }
-
-  /* On the title */
-  > svg {
-    ${windowIcon};
-    top: 1.2em;
-    right: 1.2em;
   }
 `
 
@@ -231,6 +199,8 @@ export const theme: Partial<GameTheme> = {
     container: css`
       border: none;
       border-radius: 1em;
+      /* The header is cut by the round corners */
+      overflow: hidden;
       background: linear-gradient(${cloud}, ${cloudShade});
       box-shadow: 0 1em 5em ${deepShadow};
       color: ${navy};
@@ -254,10 +224,10 @@ export const theme: Partial<GameTheme> = {
     closeIcon: windowIcon,
     backIcon: windowIcon,
     helpLayout: css`
-      padding: 9em 2em 2.4em;
+      padding: 2em 2em 2.4em;
 
       ${portrait} {
-        padding: 8.6em 1.5em 2em;
+        padding: 2em 1.5em;
       }
     `,
     navigationCss: css`
@@ -274,30 +244,18 @@ export const theme: Partial<GameTheme> = {
         }
       }
     `,
-    title: titleBand,
-    // The messages of Game Park: the buttons go to the next line rather than out of the window
-    message: css`
-      > div:last-child {
-        flex-wrap: wrap;
-        gap: 0.6em;
-      }
-
-      /* The size of the framework is too large for the longest buttons */
-      ${portrait} {
-        font-size: calc(2.5em * var(--gp-scale));
-      }
-    `
+    header: dialogHeaderCss
   },
   result: {
     border: orange,
     icon: orangeDark,
-    // The cross of the window is over the first lines
     container: css`
-      ${portrait} {
-        padding-top: 6em;
-      }
+      padding: 0;
     `,
-    header: titleBand,
+    // The buttons do not touch the header
+    content: css`
+      padding-top: 0.7em;
+    `,
     table: css`
       margin-top: 0.6em;
 
@@ -307,6 +265,6 @@ export const theme: Partial<GameTheme> = {
       }
     `
   },
-  timeStats: { container: timeStats, thinkBackground: mist, waitBackground: cloud },
+  timeStats: { thinkBackground: mist, waitBackground: cloud },
   playerPanel: { activeRingColors: [orange, navy] }
 }

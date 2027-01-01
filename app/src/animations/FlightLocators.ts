@@ -6,6 +6,7 @@ import { getItemFromContext, ItemContext, Locator } from '@gamepark/react-game'
 import { MaterialItem } from '@gamepark/rules-api'
 import { collectionLocator } from '../locators/CollectionLocator'
 import { getFlockPose } from '../locators/FlockLocator'
+import { handLocator } from '../locators/HandLocator'
 import { discardPileLocator } from '../locators/PileLocators'
 import { startLocator } from '../locators/startLocator'
 import { getTableLayout } from '../locators/TableLayout'
@@ -14,6 +15,10 @@ import { readPose, writePose } from './pose'
 
 type Item = MaterialItem<PlayerId, LocationType>
 type Context = ItemContext<PlayerId, MaterialType, LocationType>
+
+/** The hand can show another page than the first one: the bird leaves from where it is seen */
+const getPageShift = (item: Item, t: number) =>
+  item.location.type === LocationType.Hand ? [`translateX(calc(var(${handLocator.getCarouselCssVariable(item.location)}, 0em) * ${1 - t}))`] : []
 
 /** The place of a bird at a moment of its flight. The flights are drawn from many of them. Its wings beat apart */
 abstract class FlightLocator extends Locator<PlayerId, MaterialType, LocationType> {
@@ -49,7 +54,7 @@ export class TakeOffLocator extends FlightLocator {
     // At its height as soon as it leaves
     pose.z = from.z + (to.z - from.z) * Math.min(1, t * 8)
 
-    return writePose(pose)
+    return [...getPageShift(item, t), ...writePose(pose)]
   }
 }
 

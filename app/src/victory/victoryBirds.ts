@@ -16,6 +16,12 @@ export const getVictoryBirds = (rules: CuBirdsRules): BirdCard[] => {
 /** In milliseconds: when a bird appears, one after the other */
 export const getBirdTime = (rank: number, count: number) => 500 + rank * Math.min(90, 700 / count)
 
+/** How long a bird takes to appear */
+export const birdDuration = 350
+
+/** When the title and all the birds are there. A touch before that was not meant for the victory: it does not skip it */
+export const getSkippableTime = (count: number) => getBirdTime(count - 1, count) + birdDuration
+
 /** When the victory gives way to the window of the result */
 export const getResultTime = (count: number) => getBirdTime(count - 1, count) + 1700
 

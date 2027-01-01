@@ -7,7 +7,7 @@ import { cardImages } from '../material/cardImages'
 import { cardBorderRadius, cardRatio, cardWidth } from '../material/cardSize'
 import { cloud, cloudShade, displayFont, navy, orangeDark, shadow } from '../theme/colors'
 import { useVictoryTexts } from './useVictoryTexts'
-import { fadeDuration, getBirdsGrid, getBirdTime, getResultTime, getVictoryBirds } from './victoryBirds'
+import { birdDuration, fadeDuration, getBirdsGrid, getBirdTime, getResultTime, getVictoryBirds } from './victoryBirds'
 
 /** Who wins, in big over the whole table, with the birds of the winner. Nothing flies: the game has just ended with a flock */
 export const Victory: FC = () => {
@@ -68,7 +68,7 @@ const fadeOut = keyframes`
   to { opacity: 0; }
 `
 
-/** Under the bar at the top, over the whole table: nothing can be played any more */
+/** Under the bar at the top, over the whole table: nothing can be played any more. Everything is there at once for the players who want less motion */
 const victoryCss = css`
   position: fixed;
   inset: 0;
@@ -84,6 +84,13 @@ const victoryCss = css`
   animation:
     ${fadeIn} 0.3s backwards,
     ${fadeOut} ${fadeDuration}ms forwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    &&,
+    && * {
+      animation: none;
+    }
+  }
 `
 
 const popIn = keyframes`
@@ -116,5 +123,5 @@ const birdsCss = css`
 const birdCss = css`
   aspect-ratio: ${cardRatio};
   box-shadow: 0 0.3em 0.8em ${shadow};
-  animation: ${popIn} 0.35s ease-out backwards;
+  animation: ${popIn} ${birdDuration}ms ease-out backwards;
 `

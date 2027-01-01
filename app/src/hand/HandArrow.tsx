@@ -10,7 +10,10 @@ import { getHiddenRanks } from '../carousel/strip'
 import { useTableLayout } from '../locators/useTableLayout'
 import { getHandGroups, getHandStrip } from './handPlaces'
 
-/** The arrow of my hand. It is orange when a flock is possible on its side: its button is not on the screen */
+/** From the center of the button of a flock to its ends, in em */
+const flockButtonHalf = 6.6
+
+/** The arrow of my hand. It is orange when a flock is possible on its side: its button is not entirely on the screen */
 export const HandArrow: FC<CarouselArrowProps> = ({ side, page, showPage }) => {
   const { t } = useTranslation()
   const rules = useRules<CuBirdsRules>()
@@ -21,7 +24,11 @@ export const HandArrow: FC<CarouselArrowProps> = ({ side, page, showPage }) => {
   const strip = getHandStrip(groups, layout)
   if (!strip) return null
   const isChoosingFlock = rules.game.rule?.id === RuleId.CompleteFlock && rules.isTurnToPlay(me)
-  const flocks = isChoosingFlock ? groups.filter(({ species, indexes }) => getFlockGain(species, indexes.length) > 0).map(({ center }) => center) : []
+  const flocks = isChoosingFlock
+    ? groups
+        .filter(({ species, indexes }) => getFlockGain(species, indexes.length) > 0)
+        .flatMap(({ center }) => [center - flockButtonHalf, center + flockButtonHalf])
+    : []
   return (
     <CountArrow
       side={side}

@@ -16,6 +16,7 @@ import { displayFont, getPlayerColor, hoverShade, muted, navy } from '../theme/c
 import { activeFrameCss, activeTabCss, frameCss, tabCss } from '../theme/frameCss'
 import { getPanelPart } from '../tutorial/tutorialFocus'
 import { useDimmed } from '../tutorial/useDimmed'
+import { getChatBubble } from './getChatBubble'
 import { getHandIcon, handCountWidth, handIconGap } from './handIcon'
 import { SpeciesCount } from './SpeciesCount'
 import { getShownSpecies, getSpeciesGrid, isCompactPanel } from './speciesPlace'
@@ -30,6 +31,7 @@ export const PlayerPanel: FC<{ player: PlayerId }> = ({ player }) => {
   const dimmed = useDimmed(getPanelPart(player))
   if (!rules) return null
   const { isPortrait } = layout
+  const avatarSize = isPortrait ? 2.6 : 6
   const rect = getPlayerPanel(rules.players, player, me)
   const collection = new CollectionHelper(rules, player)
   const cards = new HandHelper(rules, player).cards.length
@@ -47,7 +49,12 @@ export const PlayerPanel: FC<{ player: PlayerId }> = ({ player }) => {
         {isActive && !isPortrait && <PlayerTimer playerId={player} customStyle={[blinkOnRunningTimeout]} css={timerCss} />}
       </div>
       <div css={[frameCss, isPortrait ? portraitFrameCss : landscapeFrameCss, isActive && activeFrameCss]} />
-      <Avatar playerId={player} css={[avatarCss(getPlayerColor(player)), isPortrait ? portraitAvatarCss : landscapeAvatarCss]} />
+      <Avatar
+        playerId={player}
+        css={[avatarCss(getPlayerColor(player)), isPortrait ? portraitAvatarCss : landscapeAvatarCss]}
+        style={{ fontSize: `${avatarSize}em` }}
+        speechBubbleProps={getChatBubble(avatarSize, rect, layout)}
+      />
       {!isPortrait && (
         <div css={countsCss}>
           {/* The hand is placed on its own: only its room is kept here */}
@@ -105,6 +112,11 @@ const panelCss = css`
   position: absolute;
   color: ${navy};
   transform: translateZ(${layers.panel}em);
+
+  /* What the player writes in the chat is over the other panels and the cards */
+  &:has(p) {
+    transform: translateZ(${layers.chat}em);
+  }
 `
 
 /** The tab grows with the name, up to the edge of the frame */
@@ -163,13 +175,11 @@ const avatarCss = (color: string) => css`
 const landscapeAvatarCss = css`
   left: 0.17em;
   top: 0.08em;
-  font-size: 6em;
 `
 
 const portraitAvatarCss = css`
   left: 0.38em;
   top: 1.05em;
-  font-size: 2.6em;
 `
 
 const timerCss = css`

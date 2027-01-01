@@ -179,7 +179,8 @@ export const theme: Partial<GameTheme> = {
       font-family: ${textFont};
       font-weight: 600;
 
-      &:hover:not(:disabled) {
+      /* The orange buttons of the windows come over this one: no more weight than theirs */
+      &:hover {
         background: ${mist};
       }
 

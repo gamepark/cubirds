@@ -52,6 +52,13 @@ export const backgroundCss = css`
 export const loadingCss = css`
   ${tableCss};
   color: ${navyDark};
+
+  /* In the middle of a phone. The padding balances the margin that the framework leaves over the box */
+  ${portrait} {
+    box-sizing: border-box;
+    justify-content: center;
+    padding-bottom: 7em;
+  }
 `
 
 const windowIcon = css`

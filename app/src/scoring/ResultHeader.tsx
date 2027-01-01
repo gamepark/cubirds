@@ -3,13 +3,14 @@ import { CollectionHelper } from '@gamepark/cubirds/helpers/CollectionHelper'
 import { PlayerId } from '@gamepark/cubirds/PlayerId'
 import { usePlayerId, usePlayerName, useRules } from '@gamepark/react-game'
 import { useTranslation } from 'react-i18next'
+import { getWinners } from './getWinners'
 
 /** Who wins, and how: 7 species, 2 species of 3 birds, or the most birds when the cards ran out */
 export const ResultHeader = () => {
   const { t } = useTranslation()
   const rules = useRules<CuBirdsRules>()
   const me = usePlayerId<PlayerId>()
-  const winners = rules?.players.filter((player) => rules.players.every((other) => rules.rankPlayers(player, other) <= 0)) ?? []
+  const winners = rules ? getWinners(rules) : []
   const player = usePlayerName(winners[0])
   if (!rules || !winners.length) return null
   const collection = new CollectionHelper(rules, winners[0])

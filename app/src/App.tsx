@@ -5,6 +5,8 @@ import { GameDisplay } from './GameDisplay'
 import { HeaderFit } from './headers/HeaderFit'
 import { Headers } from './headers/Headers'
 import { loadingCss } from './theme'
+import { useVictory } from './victory/useVictory'
+import { Victory } from './victory/Victory'
 
 /** The table is shown even when an image cannot be loaded: in milliseconds */
 const maxLoadingTime = 30000
@@ -22,16 +24,18 @@ export function App() {
     ]
     return () => timeouts.forEach(clearTimeout)
   }, [])
+  const { isCelebrating, resultDelay } = useVictory()
   const loading = !game || isJustDisplayed || isImagesLoading
   return (
     <>
       {!!game && <GameDisplay />}
+      {isCelebrating && <Victory />}
       <MaterialLoadingScreen css={loadingCss} display={loading} onImagesLoad={onImagesLoad} />
       <HeaderFit>
         <MaterialHeader rulesStepsHeaders={Headers} loading={loading} />
       </HeaderFit>
       <MaterialGameSounds />
-      <Menu />
+      <Menu resultDialogDelay={resultDelay} />
       <FailuresDialog />
     </>
   )

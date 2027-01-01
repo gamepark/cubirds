@@ -25,7 +25,7 @@ export type TableLayout = {
   handCard: number
   /** Under this width of its cards, my hand is seen page by page, and they have the 2nd one. None when there is always enough room */
   handPages?: { minCard: number; card: number }
-  /** How high the selected birds rise: nothing of the table is covered */
+  /** How high the selected birds rise, on top of their growth: nothing of the table is covered */
   handRise: number
   drawPile: Point
   discardPile: Point
@@ -73,7 +73,7 @@ export const getLandscape = (width: number, isPhone: boolean): TableLayout => {
     rowEnd: 9,
     hand: { x: axis - handWidth / 2, y: area.y + area.height + 5.9, width: handWidth, height: handCard / cardRatio },
     handCard,
-    handRise: 2.2,
+    handRise: 1.2,
     drawPile: { x: 8, y: 21 },
     discardPile: { x: 8, y: 43 },
     pileCard,
@@ -112,7 +112,7 @@ export const getPortrait = (height: number): TableLayout => {
     handCard,
     // The 8 species, with 1 bird each, are still entirely seen
     handPages: { minCard: 6, card: Math.min(10.5, handCard) },
-    handRise: 2,
+    handRise: 1.2,
     drawPile: { x: 1 + pileCard / 2, y: pileY },
     discardPile: { x: 7.2 + pileCard * 1.5, y: pileY },
     pileCard,

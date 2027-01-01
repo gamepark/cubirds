@@ -5,12 +5,16 @@ import { PlayerId } from '@gamepark/cubirds/PlayerId'
 import { sortBy } from 'es-toolkit/compat'
 import { Strip } from '../carousel/strip'
 import { minBirdStep, TableLayout } from '../locators/TableLayout'
+import { cardRatio } from '../material/cardSize'
 
 export type HandGroup = { species: Species; indexes: number[]; first: number; step: number; center: number; card: number; isPaged: boolean }
 
 /** In width of a card: between 2 birds of the same species, then between 2 species */
 const birdStep = 0.3
 const groupStep = 1.05
+
+/** How much larger the selected birds are: more would cover the numbers of their neighbours */
+const selectedScale = 1.08
 
 /** Between the edge of the screen and the first or the last card, when there are pages */
 const margin = 1
@@ -38,6 +42,17 @@ export const getHandGroups = (rules: CuBirdsRules, player: PlayerId, { hand, han
     x += width + groupStep * card
     return group
   })
+}
+
+/** A group as it is seen: the selected one is larger, around its center, and higher. Its neighbours do not move. y is the center of the cards */
+export const getSeenGroup = (group: HandGroup, selected: Species | undefined, { hand, handRise }: TableLayout): HandGroup & { y: number } => {
+  const y = hand.y + hand.height / 2
+  if (group.species !== selected) return { ...group, y }
+  const { first, center, step } = group
+  const card = group.card * selectedScale
+  // It only grows upwards: nothing goes lower than the hand
+  const growth = (card - group.card) / cardRatio
+  return { ...group, card, step: step * selectedScale, first: center - (center - first) * selectedScale, y: y - handRise - growth / 2 }
 }
 
 /** None when the hand is entirely seen */

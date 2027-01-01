@@ -16,7 +16,7 @@ import { getSpeciesName } from '../species/speciesNames'
 import { cloud, displayFont, grassDark, navy, softShadow } from '../theme/colors'
 import { landscapePhone } from '../theme/media'
 import { useDimmed } from '../tutorial/useDimmed'
-import { getHandGroups } from './handPlaces'
+import { getHandGroups, getSeenGroup } from './handPlaces'
 import { handLocator } from '../locators/HandLocator'
 import { getSelectedSpecies } from './selection'
 import { useNextHand } from './useNextHand'
@@ -50,11 +50,11 @@ export const HandGroups: FC = () => {
     // The counters go with the birds, and leave with the last one
     const place = nextGroups ? nextGroups.find((group) => group.species === species) : group
     if (!place) return null
-    const { first, center, card } = place
+    const { first, center, card, y } = getSeenGroup(place, selected, layout)
     const flock = getFlock(species)
     const gain = getFlockGain(species, count)
     const { smallFlock, bigFlock } = SpeciesDescriptions[species]
-    const top = layout.hand.y + layout.hand.height / 2 - card / cardRatio / 2 - (species === selected ? layout.handRise : 0)
+    const top = y - card / cardRatio / 2
     const style = { left: `${center}em`, top: `${top - layout.table.yMin}em`, transform: slide, ...(next && { transitionDuration: `${next.duration}s` }) }
     if (flock && !isMoving) {
       // In a large hand, the cards are smaller: the whole name would cover the neighbours

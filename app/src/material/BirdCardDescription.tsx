@@ -12,7 +12,8 @@ import back from '../images/cards/back.jpg'
 import { cardImages } from './cardImages'
 import { cardBorderRadius, cardHeight, cardWidth } from './cardSize'
 import { speciesImages } from '../species/speciesImages'
-import { getHandGroups } from '../hand/handPlaces'
+import { getHandGroups, getSeenGroup } from '../hand/handPlaces'
+import { getSelectedSpecies } from '../hand/selection'
 import { getTableLayout } from '../locators/TableLayout'
 import { SelectedCardMenu } from '../hand/SelectedCardMenu'
 
@@ -61,8 +62,16 @@ class BirdCardDescription extends CardDescription<PlayerId, MaterialType, Locati
     const rules = context.rules as CuBirdsRules
     // Not from the rule: it remains the same until the end of the animations, and the cards would shine too early
     if (!legalMoves.some((move) => this.canDrag(move, context))) return
-    const [{ card }] = getHandGroups(rules, context.player!, getTableLayout())
-    return <SelectedCardMenu move={MaterialMoveBuilder.displayMaterialHelp(MaterialType.BirdCard, item, context.index)} card={card} />
+    const layout = getTableLayout()
+    const group = getHandGroups(rules, context.player!, layout).find(({ indexes }) => indexes.includes(context.index))
+    if (!group) return
+    const { card, first, step, center, indexes, isPaged } = getSeenGroup(group, getSelectedSpecies(rules), layout)
+    const x = first + indexes.indexOf(context.index) * step
+    // With pages, only the framework knows where the card is
+    const room = isPaged ? Infinity : layout.table.xMax - x
+    return (
+      <SelectedCardMenu move={MaterialMoveBuilder.displayMaterialHelp(MaterialType.BirdCard, item, context.index)} card={card} count={center - x} room={room} />
+    )
   }
 
   displayHelp(item: Item, context: Context) {

@@ -6,7 +6,7 @@ import { CarouselLocator, ItemContext, MaterialContext } from '@gamepark/react-g
 import { Location, MaterialItem } from '@gamepark/rules-api'
 import { getStripPages } from '../carousel/strip'
 import { HandArrow } from '../hand/HandArrow'
-import { getHandGroups, getHandStrip } from '../hand/handPlaces'
+import { getHandGroups, getHandStrip, getSeenGroup } from '../hand/handPlaces'
 import { getSelectedSpecies } from '../hand/selection'
 import { cardWidth } from '../material/cardSize'
 import { getHandIcon } from '../panels/handIcon'
@@ -63,16 +63,18 @@ class BirdHandLocator extends CarouselLocator<PlayerId, MaterialType, LocationTy
     }
     const { layout, groups, selected } = this.getHand(rules, player!)
     const position = groups.findIndex(({ indexes }) => indexes.includes(context.index))
-    const y = layout.hand.y + layout.hand.height / 2
-    if (position < 0) return { x: layout.hand.x + layout.hand.width / 2, y, z: layers.hand }
-    const { species, indexes, first, step } = groups[position]
+    if (position < 0) return { x: layout.hand.x + layout.hand.width / 2, y: layout.hand.y + layout.hand.height / 2, z: layers.hand }
+    const { species, indexes, first, step, y } = getSeenGroup(groups[position], selected, layout)
     const rank = indexes.indexOf(context.index)
-    return { x: first + rank * step, y: y - (species === selected ? layout.handRise : 0), z: layers.hand + position * 0.5 + rank * 0.05 }
+    // The selected birds are over all the others
+    const level = species === selected ? groups.length : position
+    return { x: first + rank * step, y, z: layers.hand + level * 0.5 + rank * 0.05 }
   }
 
-  private getCardWidth({ rules, player }: Context) {
-    const { layout, groups } = this.getHand(rules as CuBirdsRules, player!)
-    return groups[0]?.card ?? layout.handCard
+  private getCardWidth({ rules, player, index }: Context) {
+    const { layout, groups, selected } = this.getHand(rules as CuBirdsRules, player!)
+    const group = groups.find(({ indexes }) => indexes.includes(index))
+    return group ? getSeenGroup(group, selected, layout).card : (groups[0]?.card ?? layout.handCard)
   }
 
   placeItem(item: Item, context: Context) {

@@ -50,12 +50,15 @@ const getRowRects = (area: Rect, gap: number): Rect[] => {
 
 const getCenter = ({ x, y, width, height }: Rect): Point => ({ x: x + width / 2, y: y + height / 2 })
 
-/** The width of the table follows the screen: the panels reach its edges */
-const getLandscape = (width: number): TableLayout => {
+/**
+ * The width of the table follows the screen: the panels reach its edges.
+ * On a phone, the cards stop above the bar at the bottom of the screen: dragged from there, the phone would leave the game
+ */
+export const getLandscape = (width: number, isPhone: boolean): TableLayout => {
   const panels = { x: width - 35, y: 8.6, width: 34, height: 90 }
-  const area = { x: 15.5, y: 8.4, width: panels.x - 17, height: 65 }
+  const area = { x: 15.5, y: 8.4, width: panels.x - 17, height: isPhone ? 60 : 65 }
   const rows = getRowRects(area, 0.8)
-  const handCard = 14.4
+  const handCard = isPhone ? 13.6 : 14.4
   // Under the rows, on the same axis: it stops before the buttons
   const { x: axis } = getCenter(area)
   const handWidth = 2 * (panels.x - 2 - axis)
@@ -68,7 +71,7 @@ const getLandscape = (width: number): TableLayout => {
     rows,
     rowCard: rows[0].height * cardRatio,
     rowEnd: 9,
-    hand: { x: axis - handWidth / 2, y: 79.3, width: handWidth, height: handCard / cardRatio },
+    hand: { x: axis - handWidth / 2, y: area.y + area.height + 5.9, width: handWidth, height: handCard / cardRatio },
     handCard,
     handRise: 2.2,
     drawPile: { x: 8, y: 21 },
@@ -126,13 +129,17 @@ const layouts = new Map<string, TableLayout>()
 /** The width of a horizontal table that is 100 em high */
 const getLandscapeWidth = () => Math.floor(Math.min(2.3, Math.max(1.4, window.innerWidth / window.innerHeight)) * 50) * 2
 
+/** As landscapePhone in the styles */
+const isLandscapePhone = () => window.innerHeight <= 500
+
 /** The layout for the screen as it is held now */
 export const getTableLayout = (): TableLayout => {
   const screen = getScreen()
   const isPortrait = screen.orientation === 'portrait'
   const size = isPortrait ? fitTableHeight(screen, portraitWidth, { min: 74, max: 124 }) : getLandscapeWidth()
-  const key = `${isPortrait}-${size}`
-  const layout = layouts.get(key) ?? (isPortrait ? getPortrait(size) : getLandscape(size))
+  const isPhone = !isPortrait && isLandscapePhone()
+  const key = `${isPortrait}-${isPhone}-${size}`
+  const layout = layouts.get(key) ?? (isPortrait ? getPortrait(size) : getLandscape(size, isPhone))
   layouts.set(key, layout)
   return layout
 }

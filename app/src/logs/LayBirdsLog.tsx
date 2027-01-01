@@ -4,7 +4,6 @@ import { BirdCard } from '@gamepark/cubirds/material/BirdCard'
 import { LocationType } from '@gamepark/cubirds/material/LocationType'
 import { MaterialType } from '@gamepark/cubirds/material/MaterialType'
 import { PlayerId } from '@gamepark/cubirds/PlayerId'
-import { usePlayerId } from '@gamepark/react-game'
 import { MoveItemsAtOnce } from '@gamepark/rules-api'
 import { FC } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -15,10 +14,8 @@ import { LogProps } from './logTypes'
 /** What was laid and what was taken. The game is the one before the move */
 export const LayBirdsLog: FC<LogProps> = ({ move, context }) => {
   const { t } = useTranslation()
-  const me = usePlayerId<PlayerId>()
   const rules = new CuBirdsRules(context.game)
   const player = rules.game.rule!.player!
-  const isMine = player === me
   const { indexes, location } = move as MoveItemsAtOnce<PlayerId, MaterialType, LocationType>
   const species = getMoveSpecies(rules, move)
   if (species === undefined) return null
@@ -31,10 +28,10 @@ export const LayBirdsLog: FC<LogProps> = ({ move, context }) => {
 
   return (
     <LogLine>
-      {isMine ? <b>{t('log.lay.you', 'You lay')}</b> : <LogPlayer player={player} />}
-      {!isMine && t('log.lay', 'lays')}
+      <LogPlayer player={player} />
+      {t('log.lay', 'lays')}
       <Birds species={species} count={indexes.length} />
-      {taken.length > 0 && (isMine ? t('log.take.you', 'and take') : t('log.take', 'and takes'))}
+      {taken.length > 0 && t('log.take', 'and takes')}
       <BirdsBySpecies cards={taken} />
     </LogLine>
   )

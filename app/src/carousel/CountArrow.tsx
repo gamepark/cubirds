@@ -57,7 +57,7 @@ const buttonCss = css`
   &::after {
     content: '';
     position: absolute;
-    inset: -0.8em -0.4em;
+    inset: -0.8em -0.6em;
   }
 `
 

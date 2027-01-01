@@ -50,7 +50,7 @@ const buttonCss = css`
   &::before {
     content: '';
     position: absolute;
-    inset: -0.5em 0;
+    inset: -0.55em 0;
   }
 
   ${portrait} {
@@ -63,12 +63,12 @@ const buttonCss = css`
       inset: -0.27em 0;
     }
 
-    &:first-of-type::before {
-      top: -1em;
+    &:last-of-type::before {
+      inset: -0.5em 0 -1em;
     }
 
-    &:last-of-type::before {
-      bottom: -1em;
+    &:first-of-type::before {
+      top: -1.7em;
     }
   }
 `

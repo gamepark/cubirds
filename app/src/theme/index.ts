@@ -43,6 +43,11 @@ const tableCss = css`
 `
 
 export const backgroundCss = css`
+  /* Seen on both sides of the page when a phone with a notch is held horizontally: the color of the header, not white */
+  body {
+    background-color: ${navy};
+  }
+
   #root {
     ${tableCss};
   }
@@ -90,7 +95,7 @@ const cornerButton = css`
     &::after {
       content: '';
       position: absolute;
-      inset: 0 0 -0.9em;
+      inset: 0 0 -1.05em;
     }
   }
 `

@@ -102,12 +102,12 @@ const flockButtonCss = css`
   &::before {
     content: '';
     position: absolute;
-    inset: -1em 0 0;
+    inset: -1.15em 0 0;
   }
 
   ${landscapePhone} {
     &::before {
-      inset: -2em 0 0;
+      inset: -2.6em 0 0;
     }
   }
 `

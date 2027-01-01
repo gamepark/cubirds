@@ -39,11 +39,11 @@ const buttonCss = css`
     &::after {
       content: '';
       position: absolute;
-      inset: -0.35em;
+      inset: -0.53em;
       border-radius: 50%;
 
       ${landscapePhone} {
-        inset: -1.2em -1em -0.35em;
+        inset: -1.5em -1.4em -0.5em;
       }
     }
   }

@@ -64,6 +64,16 @@ describe('Tutorial', () => {
     expect(cards.location(LocationType.DrawPile)).toHaveLength(110 - 12 - 16 - 2)
   })
 
+  it('shows the numbers of the Toucan that no other card covers', () => {
+    for (let i = 0; i < 40; i++) {
+      playScript((name, rules) => {
+        if (name !== 'flock.numbers') return
+        const focus = tutorial.steps[rules.game.tutorial!.step].focus!(rules.game, {} as never)
+        expect(focus.locations![0].parent).toBe(getHand(rules).getBirds(Toucan).getIndexes().at(-1))
+      })
+    }
+  })
+
   it('is played to its end whatever the draw pile, then the game goes on', () => {
     for (let i = 0; i < 40; i++) {
       const rules = playScript()

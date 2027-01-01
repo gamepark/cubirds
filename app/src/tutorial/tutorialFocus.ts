@@ -1,5 +1,6 @@
 import { BirdCard, getSpecies } from '@gamepark/cubirds/material/BirdCard'
 import { CuBirdsRules } from '@gamepark/cubirds/CuBirdsRules'
+import { HandHelper } from '@gamepark/cubirds/helpers/HandHelper'
 import { LocationType } from '@gamepark/cubirds/material/LocationType'
 import { MaterialType } from '@gamepark/cubirds/material/MaterialType'
 import { Species } from '@gamepark/cubirds/material/Species'
@@ -51,12 +52,7 @@ export const show =
 export const showNumbers =
   (species: Species) =>
   (game: Game): TutorialFocus => {
-    const birds = new CuBirdsRules(game)
-      .material(MaterialType.BirdCard)
-      .location(LocationType.Hand)
-      .player(me)
-      .id<BirdCard>((id) => getSpecies(id) === species)
-      .sort((item) => -(item.id as BirdCard))
+    const birds = new HandHelper(new CuBirdsRules(game), me).getBirds(species).sort((item) => -item.location.x!)
     return {
       locations: [{ type: LocationType.FlockNumbers, parent: birds.getIndex() }],
       margin: { top: 40, bottom: 8, left: 20, right: 20 },

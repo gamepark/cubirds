@@ -1,5 +1,5 @@
 import { css, Global } from '@emotion/react'
-import { DevToolsHub, GameTable, layoutDurationVariable } from '@gamepark/react-game'
+import { DevToolsHub, GameTable, GameTableNavigation, layoutDurationVariable } from '@gamepark/react-game'
 import { ActionButtons } from './actions/ActionButtons'
 import { FlightVeil } from './animations/FlightVeil'
 import { TestStates } from './dev/TestStates'
@@ -10,6 +10,7 @@ import { LiveLog } from './logs/LiveLog'
 import { Panels } from './panels/Panels'
 import { PileCounts } from './piles/PileCounts'
 import { backgroundCss } from './theme'
+import { zoomButtonsCss } from './theme/zoomButtonsCss'
 import { useNoNativeZoom } from './views/useNoNativeZoom'
 
 const margin = { top: 7, left: 0, right: 0, bottom: 0 }
@@ -38,6 +39,8 @@ export function GameDisplay() {
         snapToCenter={false}
         margin={margin}
       >
+        {/* On a vertical phone, there is no room left: two fingers zoom */}
+        {!layout.isPortrait && <GameTableNavigation css={zoomButtonsCss} scaleStep={0.25} />}
         <PileCounts />
         <Panels />
         <HandGroups />

@@ -1,7 +1,7 @@
 import { css } from '@emotion/react'
 import { portrait } from './media'
 
-/** The buttons of a window all have the size of the largest one, whatever their number. More specific than the framework, that has its own sizes */
+/** The buttons of a window are side by side, with the same size. More specific than the framework, that has its own sizes */
 export const dialogFooterCss = css`
   &&& {
     display: grid;
@@ -37,21 +37,40 @@ export const dialogFooterCss = css`
     justify-content: center;
   }
 
-  /* Under the thumb: one over the other, from the bottom up, as the framework orders them */
+  /* Two by two, side by side. When one is left, it has the first line */
   ${portrait} {
     &&& {
-      display: flex;
-      flex-flow: column-reverse;
+      grid-auto-flow: row;
+      grid-template-columns: 1fr 1fr;
       width: auto;
+      margin-inline: 0;
+      gap: 0.6em;
     }
 
     &&& > * {
-      flex: none;
-      width: auto;
+      min-width: 0;
+      padding-inline: 0.4em;
     }
 
+    &&& > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      order: -1;
+    }
+
+    /* The offer of a rematch is not one of the buttons to count */
     &&& > div[data-rematch] {
       display: flex;
+      order: -2;
+    }
+
+    &&& > div[data-rematch] ~ :last-child:nth-child(odd) {
+      grid-column: auto;
+      order: 0;
+    }
+
+    &&& > div[data-rematch] ~ :last-child:nth-child(even) {
+      grid-column: 1 / -1;
+      order: -1;
     }
   }
 `

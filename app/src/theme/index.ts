@@ -5,6 +5,7 @@ import { headerFitVariable } from './headerFit'
 import dayPortrait from '../images/table/day-portrait.jpg'
 import { journal } from './journal'
 import { dialogHeaderCss } from './bannerCss'
+import { dialogFooterCss } from './dialogFooterCss'
 import { landscapePhone, portrait } from './media'
 import { dangerButton, orangeButton } from './buttonCss'
 import {
@@ -250,7 +251,8 @@ export const theme: Partial<GameTheme> = {
         }
       }
     `,
-    header: dialogHeaderCss
+    header: dialogHeaderCss,
+    footer: dialogFooterCss
   },
   result: {
     border: orange,
